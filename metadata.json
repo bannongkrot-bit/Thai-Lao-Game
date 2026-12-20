@@ -1,0 +1,6 @@
+{
+  "name": "สายสัมพันธ์สองฝั่งโขง: ไทย – ลาว",
+  "description": "เกมแข่งความไว 2 ทีม (ทีมช้างน้อย vs ทีมดอกจำปา) เรียนรู้วัฒนธรรมไทย-ลาว รองรับคลิก คีย์ลัด และกล้องโบกมือ ปรับขนาดพอดีหน้าจอโน๊ตบุ๊ค",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สายสัมพันธ์สองฝั่งโขง: ไทย – ลาว | โหมดแข่งความไว 2 ทีม</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans Thai', 'Mali', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    @media (min-width: 1024px) and (min-height: 680px) {
+      body {
+        padding-bottom: 0.5rem;
+      }
+      #gameScreen .glass-panel {
+        border-width: 2px;
+      }
+      #optionVisualA svg, #optionVisualB svg {
+        width: 5.25rem;
+        height: 3.75rem;
+      }
+      #optionVisualA .text-6xl, #optionVisualB .text-6xl {
+        font-size: 3rem;
+      }
+      #optionVisualA .w-24, #optionVisualB .w-24 {
+        width: 4.5rem;
+        height: 4.5rem;
+      }
+    }
+    /* Tune spacing and visual heights for 1366x768 and 1440x900 laptops */
+    @media (min-width: 1280px) and (max-height: 800px) {
+      main {
+        padding-top: 0.35rem;
+      }
+      #gameScreen {
+        gap: 0.35rem;
+      }
+      #gameScreen .glass-panel {
+        border-radius: 1.25rem;
+      }
+      #optionCardA, #optionCardB {
+        padding: 0.55rem 0.75rem;
+      }
+      #optionVisualA, #optionVisualB {
+        min-height: 54px;
+        margin-top: 0.5rem;
+        margin-bottom: 0.15rem;
+      }
+      #cameraPanel {
+        padding: 0.5rem 0.65rem;
+      }
+      #cameraPanel .aspect-\[16\/9\] {
+        max-height: 128px;
+      }
+    }
+    @media (min-width: 1400px) and (min-height: 850px) {
+      main {
+        max-width: 76rem;
+      }
+      #gameScreen {
+        gap: 0.55rem;
+      }
+      #optionVisualA, #optionVisualB {
+        min-height: 78px;
+      }
+      #cameraPanel .aspect-\[16\/9\] {
+        max-height: 185px;
+      }
+    }
+    /* Fit 34.5cm x 19.4cm (16:9) viewport and print/export layout */
+    @media (min-width: 34.5cm) and (min-height: 19.4cm), (max-width: 1366px) and (max-height: 768px) {
+      main {
+        width: 34.5cm;
+        max-width: 100vw;
+        min-height: 19.4cm;
+        margin: 0 auto;
+        padding-top: 0.25rem;
+      }
+      #gameScreen {
+        gap: 0.3rem;
+      }
+      #optionCardA, #optionCardB {
+        padding: 0.5rem 0.7rem;
+      }
+      #optionVisualA, #optionVisualB {
+        min-height: 52px;
+      }
+      #cameraPanel .aspect-\[16\/9\] {
+        max-height: 122px;
+      }
+    }
+    @page {
+      size: 34.5cm 19.4cm landscape;
+      margin: 0.4cm;
+    }
+    h1, h2, h3, .font-display { font-family: 'Mali', 'Noto Sans Thai', sans-serif; }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 32px -10px rgba(30, 41, 59, 0.14);
+    }
+    .mirror-view { transform: scaleX(-1); }
+
+    @keyframes popCenter {
+      0% { transform: scale(0.5) translateY(16px); opacity: 0; }
+      65% { transform: scale(1.05) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-pop-center { animation: popCenter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    @keyframes wiggleCute {
+      0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+      25% { transform: translateY(-6px) rotate(5deg) scale(1.06); }
+      50% { transform: translateY(0) rotate(-5deg) scale(0.98); }
+      75% { transform: translateY(-4px) rotate(4deg) scale(1.04); }
+    }
+    .animate-wiggle-cute {
+      animation: wiggleCute 2.2s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes swayGentle {
+      0%, 100% { transform: translateX(-4px) rotate(-3deg); }
+      50% { transform: translateX(4px) rotate(3deg); }
+    }
+    .animate-sway-cute {
+      animation: swayGentle 2.8s ease-in-out infinite;
+    }
+
+    @keyframes runAcrossRight {
+      0% { transform: translateX(-34px) translateY(0) scaleX(1) rotate(-3deg); }
+      25% { transform: translateX(6px) translateY(-7px) scaleX(1) rotate(4deg); }
+      50% { transform: translateX(42px) translateY(0) scaleX(-1) rotate(-3deg); }
+      75% { transform: translateX(6px) translateY(-6px) scaleX(-1) rotate(4deg); }
+      100% { transform: translateX(-34px) translateY(0) scaleX(1) rotate(-3deg); }
+    }
+    .animate-run-elephant {
+      animation: runAcrossRight 3.6s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes runAcrossLeft {
+      0% { transform: translateX(34px) translateY(0) scaleX(-1) rotate(3deg); }
+      25% { transform: translateX(-6px) translateY(-7px) scaleX(-1) rotate(-4deg); }
+      50% { transform: translateX(-42px) translateY(0) scaleX(1) rotate(3deg); }
+      75% { transform: translateX(-6px) translateY(-6px) scaleX(1) rotate(-4deg); }
+      100% { transform: translateX(34px) translateY(0) scaleX(-1) rotate(3deg); }
+    }
+    .animate-run-flower {
+      animation: runAcrossLeft 3.6s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes dukdikMascot {
+      0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+      25% { transform: translateY(-7px) rotate(4deg) scale(1.06); }
+      50% { transform: translateY(1px) rotate(-4deg) scale(0.97); }
+      75% { transform: translateY(-5px) rotate(3deg) scale(1.04); }
+    }
+    .animate-dukdik {
+      animation: dukdikMascot 1.8s ease-in-out infinite;
+      display: inline-block;
+      transform-origin: center bottom;
+    }
+
+    @keyframes mekongPatrol {
+      0% { transform: translateX(4%) translateY(0) scaleX(1) rotate(-2deg); }
+      25% { transform: translateX(32%) translateY(-6px) scaleX(1) rotate(3deg); }
+      49% { transform: translateX(62%) translateY(0) scaleX(1) rotate(-2deg); }
+      50% { transform: translateX(62%) translateY(0) scaleX(-1) rotate(2deg); }
+      75% { transform: translateX(32%) translateY(-6px) scaleX(-1) rotate(-3deg); }
+      99% { transform: translateX(4%) translateY(0) scaleX(-1) rotate(2deg); }
+      100% { transform: translateX(4%) translateY(0) scaleX(1) rotate(-2deg); }
+    }
+    .animate-mekong-elephant {
+      animation: mekongPatrol 9s ease-in-out infinite;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    @keyframes mekongWaveFlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-mekong-waves {
+      animation: mekongWaveFlow 6s linear infinite;
+      display: flex;
+      width: 200%;
+    }
+
+    @keyframes meadowStroll {
+      0% { transform: translateX(2%) translateY(0) scaleX(1); }
+      20% { transform: translateX(26%) translateY(-5px) scaleX(1); }
+      48% { transform: translateX(64%) translateY(0) scaleX(1); }
+      50% { transform: translateX(64%) translateY(0) scaleX(-1); }
+      72% { transform: translateX(30%) translateY(-5px) scaleX(-1); }
+      98% { transform: translateX(2%) translateY(0) scaleX(-1); }
+      100% { transform: translateX(2%) translateY(0) scaleX(1); }
+    }
+    .animate-meadow-stroll {
+      animation: meadowStroll 11s ease-in-out infinite;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    @keyframes cuteWiggleBob {
+      0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+      25% { transform: translateY(-5px) rotate(5deg) scale(1.06); }
+      50% { transform: translateY(1px) rotate(-5deg) scale(0.97); }
+      75% { transform: translateY(-4px) rotate(4deg) scale(1.04); }
+    }
+    .animate-cute-wiggle {
+      animation: cuteWiggleBob 1.5s ease-in-out infinite;
+      display: inline-block;
+      transform-origin: center bottom;
+    }
+
+    @keyframes riverCurrentShift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-river-current {
+      animation: riverCurrentShift 7.5s linear infinite;
+      display: flex;
+      width: 200%;
+    }
+
+    @keyframes riverRippleSlow {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .animate-river-ripple {
+      animation: riverRippleSlow 11s linear infinite;
+      display: flex;
+      width: 200%;
+    }
+
+    @keyframes bigElephantWalk {
+      0% { transform: translateX(2%) translateY(0) scaleX(1); }
+      18% { transform: translateX(24%) translateY(-6px) scaleX(1) rotate(-1.5deg); }
+      46% { transform: translateX(58%) translateY(0) scaleX(1) rotate(1deg); }
+      50% { transform: translateX(58%) translateY(0) scaleX(-1); }
+      70% { transform: translateX(30%) translateY(-6px) scaleX(-1) rotate(-1.5deg); }
+      96% { transform: translateX(2%) translateY(0) scaleX(-1) rotate(1deg); }
+      100% { transform: translateX(2%) translateY(0) scaleX(1); }
+    }
+    .animate-big-elephant-walk {
+      animation: bigElephantWalk 13s ease-in-out infinite;
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 0.35rem;
+    }
+    @keyframes chibiElephantWalkLeft {
+      0% { transform: translateX(2%) translateY(0) scaleX(1); }
+      14% { transform: translateX(13%) translateY(-12px) scaleX(1) rotate(-3deg); }
+      26% { transform: translateX(25%) translateY(0) scaleX(1) rotate(2deg); }
+      40% { transform: translateX(38%) translateY(-13px) scaleX(1) rotate(-2.5deg); }
+      49% { transform: translateX(46%) translateY(0) scaleX(1); }
+      50% { transform: translateX(46%) translateY(0) scaleX(-1); }
+      64% { transform: translateX(32%) translateY(-12px) scaleX(-1) rotate(-3deg); }
+      78% { transform: translateX(16%) translateY(0) scaleX(-1) rotate(2deg); }
+      90% { transform: translateX(6%) translateY(-10px) scaleX(-1) rotate(-2deg); }
+      99% { transform: translateX(2%) translateY(0) scaleX(-1); }
+      100% { transform: translateX(2%) translateY(0) scaleX(1); }
+    }
+    @keyframes chibiElephantWalkRight {
+      0% { transform: translateX(74%) translateY(0) scaleX(-1); }
+      14% { transform: translateX(62%) translateY(-13px) scaleX(-1) rotate(3deg); }
+      26% { transform: translateX(52%) translateY(0) scaleX(-1) rotate(-2deg); }
+      40% { transform: translateX(42%) translateY(-11px) scaleX(-1) rotate(2.5deg); }
+      49% { transform: translateX(36%) translateY(0) scaleX(-1); }
+      50% { transform: translateX(36%) translateY(0) scaleX(1); }
+      64% { transform: translateX(50%) translateY(-13px) scaleX(1) rotate(3deg); }
+      78% { transform: translateX(64%) translateY(0) scaleX(1) rotate(-2deg); }
+      90% { transform: translateX(71%) translateY(-10px) scaleX(1) rotate(2deg); }
+      99% { transform: translateX(74%) translateY(0) scaleX(1); }
+      100% { transform: translateX(74%) translateY(0) scaleX(-1); }
+    }
+    .animate-chibi-elephant-a {
+      animation: chibiElephantWalkLeft 9.5s ease-in-out infinite;
+      display: inline-flex;
+      align-items: flex-end;
+    }
+    .animate-chibi-elephant-b {
+      animation: chibiElephantWalkRight 9.5s ease-in-out infinite;
+      display: inline-flex;
+      align-items: flex-end;
+    }
+    @keyframes elephantLegFront {
+      0%, 100% { transform: rotate(34deg); }
+      50% { transform: rotate(-34deg); }
+    }
+    @keyframes elephantLegBack {
+      0%, 100% { transform: rotate(-34deg); }
+      50% { transform: rotate(34deg); }
+    }
+    @keyframes elephantTrunkSwing {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(15deg); }
+    }
+    @keyframes elephantEarFlap {
+      0%, 100% { transform: rotate(0deg) scaleX(1); }
+      50% { transform: rotate(-9deg) scaleX(0.88); }
+    }
+    .elephant-3d-leg-front {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: elephantLegFront 0.48s ease-in-out infinite;
+    }
+    .elephant-3d-leg-back {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: elephantLegBack 0.48s ease-in-out infinite;
+    }
+    .elephant-3d-trunk {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: elephantTrunkSwing 0.96s ease-in-out infinite;
+    }
+    .elephant-3d-ear {
+      transform-box: fill-box;
+      transform-origin: top right;
+      animation: elephantEarFlap 0.96s ease-in-out infinite;
+    }
+    @keyframes chibiElephantWalkRight {
+      0% { transform: translateX(78%) translateY(0) scaleX(-1); }
+      22% { transform: translateX(62%) translateY(-6px) scaleX(-1) rotate(1.5deg); }
+      48% { transform: translateX(46%) translateY(0) scaleX(-1) rotate(-1deg); }
+      50% { transform: translateX(46%) translateY(0) scaleX(1); }
+      74% { transform: translateX(64%) translateY(-6px) scaleX(1) rotate(1.5deg); }
+      98% { transform: translateX(78%) translateY(0) scaleX(1) rotate(-1deg); }
+      100% { transform: translateX(78%) translateY(0) scaleX(-1); }
+    }
+    .animate-chibi-elephant-a {
+      animation: chibiElephantWalkLeft 12s ease-in-out infinite;
+      display: inline-flex;
+      align-items: flex-end;
+    }
+    .animate-chibi-elephant-b {
+      animation: chibiElephantWalkRight 12s ease-in-out infinite;
+      display: inline-flex;
+      align-items: flex-end;
+    }
+    @keyframes elephantLegBack {
+      0%, 100% { transform: rotate(-22deg); }
+      50% { transform: rotate(24deg); }
+    }
+    @keyframes elephantTrunkSwing {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes elephantEarFlap {
+      0%, 100% { transform: rotate(0deg) scaleX(1); }
+      50% { transform: rotate(-6deg) scaleX(0.92); }
+    }
+    .elephant-3d-leg-front {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: elephantLegFront 0.72s ease-in-out infinite;
+    }
+    .elephant-3d-leg-back {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: elephantLegBack 0.72s ease-in-out infinite;
+    }
+    .elephant-3d-trunk {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: elephantTrunkSwing 1.44s ease-in-out infinite;
+    }
+    .elephant-3d-ear {
+      transform-box: fill-box;
+      transform-origin: top right;
+      animation: elephantEarFlap 1.44s ease-in-out infinite;
+    }
+
+    @keyframes scoreBounce {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    .score-bounce { animation: scoreBounce 0.38s ease; }
+
+    .btn-tactile { transition: transform 0.1s ease; }
+    .btn-tactile:active { transform: translateY(2px) scale(0.98); }
+
+    .zone-wave-a {
+      border-color: #0284c7 !important;
+      background-color: rgba(56, 189, 248, 0.35) !important;
+    }
+    .zone-wave-b {
+      border-color: #e11d48 !important;
+      background-color: rgba(251, 113, 133, 0.35) !important;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 80;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-4 sm:pb-6">
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Guide Modal -->
+  <div id="guideModal" class="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border-4 border-sky-200 space-y-3 animate-pop-center">
+      <div class="text-4xl text-center">🎮</div>
+      <h3 class="font-display font-bold text-2xl text-center text-slate-800">วิธีเล่น & คีย์ลัด 2 ทีม</h3>
+      <ul class="text-sm text-slate-600 space-y-2 bg-sky-50 p-4 rounded-2xl border border-sky-100">
+        <li>• <strong>กติกา:</strong> <strong>แข่งกันยกมือ!</strong> ทีมที่ยกมือตอบไวและถูก <strong>ชนะข้อนั้นทันที</strong> (+1 คะแนน)</li>
+        <li>• <strong>ทีมช้างน้อย (ซ้าย):</strong> กด <kbd class="bg-white px-1.5 py-0.5 rounded border font-bold">A</kbd> (เลือกซ้าย) หรือ <kbd class="bg-white px-1.5 py-0.5 rounded border font-bold">S</kbd> (เลือกขวา)</li>
+        <li>• <strong>ทีมดอกจำปา (ขวา):</strong> กด <kbd class="bg-white px-1.5 py-0.5 rounded border font-bold">←</kbd> (เลือกซ้าย) หรือ <kbd class="bg-white px-1.5 py-0.5 rounded border font-bold">→</kbd> (เลือกขวา)</li>
+        <li>• <strong>กล้องโบกมือ:</strong> มีช่วงปรับแสง 1.4 วิ และต้องโบกต่อเนื่องจึงจะยืนยัน (กันจับผิด)</li>
+      </ul>
+      <button onclick="closeGuide()" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-lg">เข้าใจแล้ว</button>
+    </div>
+  </div>
+
+  <!-- Result Popup (Auto-Next) -->
+  <div id="resultPopup" class="fixed inset-0 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index: 70;">
+    <div id="resultPopupCard" class="bg-white rounded-[2rem] p-6 sm:p-8 max-w-lg w-full shadow-2xl border-4 border-emerald-300 text-center space-y-4 animate-pop-center">
+      <div id="popupEmoji" class="text-6xl">🎉</div>
+      <h2 id="popupTitle" class="font-display font-bold text-3xl text-emerald-600">ถูกต้อง!</h2>
+      <div id="popupBanner" class="inline-flex items-center gap-2 bg-amber-100 text-amber-800 border-2 border-amber-300 px-4 py-1.5 rounded-full font-display font-bold text-sm sm:text-base">
+        ⚡ ทีมช้างน้อยได้ +1 คะแนน!
+      </div>
+      <p id="popupExplain" class="text-slate-600 text-sm bg-slate-50 rounded-2xl p-3 border border-slate-200"></p>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-bold text-slate-500 px-1">
+          <span id="autoNextStatus">กำลังไปข้อต่อไปอัตโนมัติ...</span>
+          <span id="autoNextCountdown">2.5 วิ</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="autoNextBar" class="h-full w-full bg-emerald-400"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 justify-center pt-1">
+        <button id="pauseAutoBtn" onclick="togglePauseAutoNext()" class="btn-tactile px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-sm border border-slate-200">
+          ⏸️ หยุดชั่วคราว
+        </button>
+        <button id="autoStartToggleBtn" onclick="toggleAutoStartNextRound()" class="btn-tactile px-3.5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold text-xs sm:text-sm border border-amber-300">
+          ⚡ จับเวลาอัตโนมัติ: เปิด
+        </button>
+        <button onclick="goNextQuestionNow()" class="btn-tactile flex-1 py-2.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-base shadow-[0_4px_0_#0f766e]">
+          ไปข้อต่อไปทันที ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 pt-2 sm:pt-2.5 space-y-2">
+    <!-- Header (hidden on start screen, shown during gameplay & summary) -->
+    <header id="appHeader" class="hidden glass-panel rounded-3xl px-4 sm:px-5 py-1.5 flex-col md:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl sm:text-4xl animate-run-elephant">🐘</span>
+        <div>
+          <h1 class="font-display font-bold text-lg sm:text-2xl text-slate-800 leading-tight">
+            เกมสายสัมพันธ์สองฝั่งโขง:<br>
+            <span class="text-sky-600">"ไทย – ลาว"</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">แข่งกันยกมือ • ใครตอบถูกชนะข้อนั้นทันที • เล่นต่อเนื่องอัตโนมัติ</p>
+        </div>
+        <span class="text-3xl sm:text-4xl animate-run-flower">🌸</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" onclick="backToWelcome()" class="btn-tactile px-3 py-2 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 font-display font-bold text-xs sm:text-sm border border-slate-200">
+          🏠 กลับหน้าหลัก
+        </button>
+        <button id="camBtn" onclick="toggleCamera()" class="btn-tactile px-3.5 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-xs sm:text-sm">
+          📷 เปิดกล้องโบกมือ
+        </button>
+        <button onclick="openGuide()" class="btn-tactile px-3 py-2 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-700 font-display font-bold text-xs sm:text-sm">
+          ❓ วิธีเล่น
+        </button>
+        <button id="soundBtn" onclick="toggleSound()" class="btn-tactile px-3 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-display font-bold text-xs sm:text-sm">
+          🔊 เสียง: เปิด
+        </button>
+        <button onclick="resetScoresOnly()" class="btn-tactile px-3 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-xs sm:text-sm">
+          🔄 รีเซ็ตสกอร์
+        </button>
+        <button id="raceFormatBtn" onclick="toggleRaceFormat()" class="btn-tactile px-3 py-2 rounded-2xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-display font-bold text-xs sm:text-sm">
+          ✋ โหมด: แข่งกันยกมือ (ถูกชนะ)
+        </button>
+        <button id="autoPlayBtn" onclick="toggleAutoPlayMode()" class="btn-tactile px-3 py-2 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-display font-bold text-xs sm:text-sm">
+          🤖 เล่นอัตโนมัติ: เปิด
+        </button>
+        <button type="button" onclick="backToWelcome()" class="btn-tactile px-3 py-2 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-bold text-xs sm:text-sm">
+          🏠 หน้าแรก
+        </button>
+      </div>
+    </header>
+
+    <!-- Welcome Cover Screen (หน้าแรก) -->
+    <section id="welcomeScreen" class="glass-panel rounded-[2rem] p-6 sm:p-10 text-center space-y-6 relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 border border-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+        <span>🌊</span>
+        <span>กิจกรรมอาเซียนสองฝั่งแม่น้ำโขง</span>
+        <span>🤝</span>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center justify-center gap-4 text-5xl sm:text-6xl select-none overflow-hidden py-1">
+          <span class="inline-block animate-run-elephant">🐘</span>
+          <span class="inline-block animate-sway-cute" style="animation-delay: 0.2s;">🇹🇭</span>
+          <span class="inline-block animate-sway-cute" style="animation-delay: 0.7s;">🇱🇦</span>
+          <span class="inline-block animate-run-flower">🌸</span>
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-slate-800 leading-tight">
+          เกมสายสัมพันธ์สองฝั่งโขง:<br>
+          <span class="text-sky-600 inline-block animate-sway-cute">"ไทย</span> – <span class="text-rose-500 inline-block animate-sway-cute" style="animation-delay: 0.6s;">ลาว"</span>
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-lg max-w-2xl mx-auto">
+          แข่งความไว 2 ทีม • ทีมช้างน้อย vs ทีมดอกจำปา • รองรับการคลิก คีย์ลัด และกล้องโบกมือ
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <button onclick="enterLevelSelect()" class="btn-tactile animate-wiggle-cute px-9 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-display font-bold text-xl shadow-[0_5px_0_#0f766e]">
+          🚀 เข้าสู่หน้าเลือกระดับชั้น
+        </button>
+        <button onclick="openGuide()" class="btn-tactile px-6 py-4 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-display font-bold text-lg border-2 border-sky-200">
+          ❓ วิธีเล่น
+        </button>
+      </div>
+    </section>
+
+    <!-- Start Screen -->
+    <section id="startScreen" class="hidden glass-panel rounded-[2rem] p-6 sm:p-8 text-center space-y-6">
+      <div class="flex items-center justify-between gap-2 max-w-4xl mx-auto">
+        <button onclick="backToWelcome()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm">
+          ← หน้าแรก
+        </button>
+        <span class="text-xs sm:text-sm font-bold text-slate-500">ขั้นตอนที่ 1: เลือกระดับชั้น</span>
+      </div>
+      <div class="space-y-2">
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-800">เลือกระดับชั้นเพื่อเริ่มแข่งความไว 2 ทีม</h2>
+        <p class="text-slate-600 text-sm sm:text-base">รองรับนักเรียนตั้งแต่อนุบาล – ป.6 • คลิกการ์ด / ใช้คีย์ลัด / โบกมือผ่านกล้อง</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+        <button onclick="startGame('k2')" class="btn-tactile bg-gradient-to-br from-sky-50 to-white hover:from-sky-100 border-4 border-sky-200 hover:border-sky-400 rounded-3xl p-6 text-center">
+          <div class="text-5xl mb-2">🐣</div>
+          <div class="font-display font-bold text-xl text-sky-700">อนุบาล – ป.2</div>
+          <div class="text-xs text-slate-500 mt-1">ธงชาติ ดอกไม้ คำทักทาย</div>
+          <div class="mt-3 inline-block bg-sky-500 text-white text-xs font-bold px-3 py-1 rounded-full">10 ข้อ</div>
+        </button>
+        <button onclick="startGame('p34')" class="btn-tactile bg-gradient-to-br from-amber-50 to-white hover:from-amber-100 border-4 border-amber-200 hover:border-amber-400 rounded-3xl p-6 text-center">
+          <div class="text-5xl mb-2">🌟</div>
+          <div class="font-display font-bold text-xl text-amber-700">ป.3 – ป.4</div>
+          <div class="text-xs text-slate-500 mt-1">อาหาร สถานที่ คำศัพท์ร่วม</div>
+          <div class="mt-3 inline-block bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full">10 ข้อ</div>
+        </button>
+        <button onclick="startGame('p56')" class="btn-tactile bg-gradient-to-br from-rose-50 to-white hover:from-rose-100 border-4 border-rose-200 hover:border-rose-400 rounded-3xl p-6 text-center">
+          <div class="text-5xl mb-2">🚀</div>
+          <div class="font-display font-bold text-xl text-rose-700">ป.5 – ป.6</div>
+          <div class="text-xs text-slate-500 mt-1">สกุลเงิน แม่น้ำโขง อาเซียน</div>
+          <div class="mt-3 inline-block bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full">10 ข้อ</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="gameScreen" class="hidden space-y-2">
+      <!-- Scoreboard & Stopwatch -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2 items-stretch">
+        <!-- Team A -->
+        <div id="cardTeamA" class="glass-panel rounded-3xl px-3.5 py-2 border-4 border-sky-300 bg-sky-50/90 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="text-3xl sm:text-4xl">🐘</span>
+            <div>
+              <div class="font-display font-bold text-lg text-sky-900 flex items-center gap-1.5">
+                <span>ทีมช้างน้อย</span>
+                <span id="crownA" class="hidden text-xs bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full">👑 นำ</span>
+              </div>
+              <div class="text-sm font-extrabold text-sky-700">⭐ สกอร์: <span id="scoreA">0</span> คะแนน</div>
+              <div id="teamStatusA" class="text-[11px] font-semibold text-sky-600">พร้อมแข่ง</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] font-bold text-sky-500">เวลา</div>
+            <div id="timeDisplayA" class="font-display font-bold text-2xl text-sky-800 tabular-nums">0.00 วิ</div>
+          </div>
+        </div>
+
+        <!-- Center Info -->
+        <div class="glass-panel rounded-3xl px-4 py-3 flex flex-col items-center justify-center text-center gap-1">
+          <div class="flex items-center gap-2">
+            <button onclick="backToMenu()" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs">← เมนู</button>
+            <span id="levelBadge" class="px-3 py-1 rounded-full bg-amber-400 text-slate-900 font-display font-bold text-xs">อนุบาล – ป.2</span>
+            <span id="leadDiffBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">เสมอ (0-0)</span>
+          </div>
+          <div class="font-display font-bold text-lg text-slate-800">
+            ข้อที่ <span id="qIndexText" class="text-sky-600">1</span> / <span id="qTotalText">10</span>
+          </div>
+          <div id="liveTimerLabel" class="text-xs font-bold text-emerald-600">✋ แข่งกันยกมือ! ใครตอบถูกชนะข้อนี้</div>
+          <div class="w-full max-w-[260px] mt-1 flex items-center gap-2">
+            <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="roundDelayBar" class="h-full w-full bg-emerald-500 transition-all duration-150"></div>
+            </div>
+            <span id="roundDelayText" class="text-[11px] font-extrabold text-slate-700 tabular-nums">15.0 วิ</span>
+          </div>
+          <!-- Live 2-Team Tug-of-War Progress Bar -->
+          <div class="w-full max-w-[260px] mt-1">
+            <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-0.5">
+              <span>🐘 ช้างน้อย</span>
+              <span id="raceGoalLabel">แข่งถึง 10 ข้อ</span>
+              <span>ดอกจำปา 🌸</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden flex">
+              <div id="raceBarA" class="h-full bg-sky-500 transition-all duration-300" style="width: 50%;"></div>
+              <div id="raceBarB" class="h-full bg-rose-500 transition-all duration-300" style="width: 50%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team B -->
+        <div id="cardTeamB" class="glass-panel rounded-3xl px-4 py-3 border-4 border-rose-300 bg-rose-50/90 flex items-center justify-between">
+          <div class="text-left">
+            <div class="text-[11px] font-bold text-rose-500">เวลา</div>
+            <div id="timeDisplayB" class="font-display font-bold text-2xl text-rose-800 tabular-nums">0.00 วิ</div>
+          </div>
+          <div class="flex items-center gap-2.5 text-right">
+            <div>
+              <div class="font-display font-bold text-lg text-rose-900 flex items-center justify-end gap-1.5">
+                <span id="crownB" class="hidden text-xs bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full">👑 นำ</span>
+                <span>ทีมดอกจำปา</span>
+              </div>
+              <div class="text-sm font-extrabold text-rose-700">⭐ สกอร์: <span id="scoreB">0</span> คะแนน</div>
+              <div id="teamStatusB" class="text-[11px] font-semibold text-rose-600">พร้อมแข่ง</div>
+            </div>
+            <span class="text-3xl sm:text-4xl">🌸</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question -->
+      <div class="glass-panel rounded-3xl p-2.5 sm:p-3 text-center border-4 border-amber-200 relative overflow-hidden">
+        <div class="flex items-center justify-between text-[11px] sm:text-xs font-bold mb-1 px-1">
+          <span class="bg-sky-100 text-sky-800 border border-sky-200 px-2.5 py-0.5 rounded-full">🐘 ฝั่งซ้าย: ทีมช้างน้อย (ไทย)</span>
+          <span class="bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full">🌊 แบ่ง 2 ฝั่งโขง</span>
+          <span class="bg-rose-100 text-rose-800 border border-rose-200 px-2.5 py-0.5 rounded-full">🌸 ฝั่งขวา: ทีมดอกจำปา (ลาว)</span>
+        </div>
+        <h2 id="questionText" class="font-display font-bold text-base sm:text-xl lg:text-2xl text-slate-800">กำลังโหลดคำถาม...</h2>
+      </div>
+
+      <!-- Options (Split into Left Side / Right Side Arena) -->
+      <div class="relative grid grid-cols-2 gap-2.5 sm:gap-3.5">
+        <div class="hidden sm:flex items-center justify-center pointer-events-none absolute inset-y-2 left-1/2 -translate-x-1/2 z-10">
+          <div class="h-full w-1 rounded-full bg-gradient-to-b from-sky-300 via-teal-400 to-rose-300 opacity-75"></div>
+        </div>
+        <button id="optionCardA" onclick="handleCardClick('A')" class="glass-panel rounded-3xl p-2.5 sm:p-3.5 border-4 border-sky-300 hover:border-sky-500 text-center relative">
+          <div class="absolute top-2.5 left-2.5 bg-sky-500 text-white font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-full">🐘 ฝั่งซ้าย (A)</div>
+          <div id="optionVisualA" class="mt-3.5 mb-1 flex items-center justify-center min-h-[64px] sm:min-h-[76px]"></div>
+          <div id="optionLabelA" class="font-display font-bold text-base sm:text-xl text-sky-800">ตัวเลือก A</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">ช้างน้อย: <b>A</b> | ดอกจำปา: <b>←</b></div>
+        </button>
+
+        <button id="optionCardB" onclick="handleCardClick('B')" class="glass-panel rounded-3xl p-2.5 sm:p-3.5 border-4 border-rose-300 hover:border-rose-500 text-center relative">
+          <div class="absolute top-2.5 right-2.5 bg-rose-500 text-white font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-full">ฝั่งขวา (B) 🌸</div>
+          <div id="optionVisualB" class="mt-3.5 mb-1 flex items-center justify-center min-h-[64px] sm:min-h-[76px]"></div>
+          <div id="optionLabelB" class="font-display font-bold text-base sm:text-xl text-rose-800">ตัวเลือก B</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">ช้างน้อย: <b>S</b> | ดอกจำปา: <b>→</b></div>
+        </button>
+      </div>
+
+      <!-- Simultaneous 2-Team Touch Buzzers -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div class="glass-panel rounded-2xl px-3 py-2 border-2 border-sky-200 bg-sky-50/70 flex items-center justify-between gap-2">
+          <span class="font-display font-bold text-xs sm:text-sm text-sky-900">🐘 ช้างน้อยกดแข่ง:</span>
+          <div class="flex gap-2">
+            <button id="buzzerAA" onclick="submitTeamAnswer('A', 'A')" class="btn-tactile px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-xs sm:text-sm">เลือก A</button>
+            <button id="buzzerAB" onclick="submitTeamAnswer('A', 'B')" class="btn-tactile px-3.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-display font-bold text-xs sm:text-sm">เลือก B</button>
+          </div>
+        </div>
+        <div class="glass-panel rounded-2xl px-3 py-2 border-2 border-rose-200 bg-rose-50/70 flex items-center justify-between gap-2">
+          <span class="font-display font-bold text-xs sm:text-sm text-rose-900">🌸 ดอกจำปากดแข่ง:</span>
+          <div class="flex gap-2">
+            <button id="buzzerBA" onclick="submitTeamAnswer('B', 'A')" class="btn-tactile px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-xs sm:text-sm">เลือก A</button>
+            <button id="buzzerBB" onclick="submitTeamAnswer('B', 'B')" class="btn-tactile px-3.5 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-display font-bold text-xs sm:text-sm">เลือก B</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera & Wave Meter -->
+      <div id="cameraPanel" class="hidden glass-panel rounded-3xl p-3 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+          <span id="camStatusText" class="text-emerald-700">📷 กล้องพร้อมใช้งาน</span>
+          <div class="flex items-center gap-2">
+            <label class="text-slate-600">ความไว:</label>
+            <select id="sensitivitySelect" class="bg-slate-100 border border-slate-300 rounded-xl px-2 py-1 text-slate-700">
+              <option value="low">ต่ำ (กันแสงแกว่ง)</option>
+              <option value="medium" selected>กลาง</option>
+              <option value="high">สูง</option>
+            </select>
+            <button type="button" onclick="swapCameraTeams()" class="px-2.5 py-1 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 border border-indigo-200">
+              🔀 สลับฝั่งซ้าย/ขวาทีม
+            </button>
+            <button type="button" onclick="resetCameraWaveState()" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">
+              🧹 ล้างค่ากล้อง
+            </button>
+            <label class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl text-emerald-800 cursor-pointer">
+              <input id="noPenaltyCheckbox" type="checkbox" checked class="rounded" />
+              <span>ไม่หักแต้มเมื่อกล้องจับพลาด</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-2 space-y-1.5">
+            <div class="flex justify-between text-sky-900"><span>🐘 ทีมช้างน้อย (ซ้าย A / ขวา B)</span><span id="meterTextA">0%</span></div>
+            <div class="h-2.5 bg-sky-100 rounded-full overflow-hidden"><div id="meterBarA" class="h-full bg-sky-500 w-0 transition-all"></div></div>
+            <div class="flex justify-between text-[11px] text-sky-700">
+              <span id="waveSideLabelA">เลือก: รอโบก</span>
+              <span id="rawDetailA">L:0 | R:0</span>
+            </div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-2 space-y-1.5">
+            <div class="flex justify-between text-rose-900"><span>🌸 ทีมดอกจำปา (ซ้าย A / ขวา B)</span><span id="meterTextB">0%</span></div>
+            <div class="h-2.5 bg-rose-100 rounded-full overflow-hidden"><div id="meterBarB" class="h-full bg-rose-500 w-0 transition-all"></div></div>
+            <div class="flex justify-between text-[11px] text-rose-700">
+              <span id="waveSideLabelB">เลือก: รอโบก</span>
+              <span id="rawDetailB">L:0 | R:0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative w-full aspect-[16/9] max-h-[155px] sm:max-h-[180px] bg-slate-900 rounded-2xl overflow-hidden border-4 border-white mx-auto">
+          <video id="webcamVideo" autoplay playsinline muted class="mirror-view w-full h-full object-cover"></video>
+          <div id="cameraGridRows" class="absolute inset-0 grid grid-cols-4 pointer-events-none">
+            <!-- Col 1: Team A Left (A) -->
+            <div id="zoneA_L" class="border-r-2 border-dashed border-sky-300/85 p-2 flex flex-col justify-between transition-colors">
+              <span class="self-start bg-sky-500/90 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full">🐘 ช้างน้อย • A</span>
+              <span class="self-start bg-slate-900/65 text-sky-100 text-[10px] font-semibold px-2 py-0.5 rounded-full">ช่อง 1</span>
+            </div>
+            <!-- Col 2: Team A Right (B) -->
+            <div id="zoneA_R" class="border-r-2 border-white/80 p-2 flex flex-col justify-between transition-colors">
+              <span class="self-start bg-sky-700/90 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full">🐘 ช้างน้อย • B</span>
+              <span class="self-start bg-slate-900/65 text-sky-100 text-[10px] font-semibold px-2 py-0.5 rounded-full">ช่อง 2</span>
+            </div>
+            <!-- Col 3: Team B Left (A) -->
+            <div id="zoneB_L" class="border-r-2 border-dashed border-rose-300/85 p-2 flex flex-col justify-between transition-colors">
+              <span class="self-start bg-rose-500/90 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full">🌸 ดอกจำปา • A</span>
+              <span class="self-start bg-slate-900/65 text-rose-100 text-[10px] font-semibold px-2 py-0.5 rounded-full">ช่อง 3</span>
+            </div>
+            <!-- Col 4: Team B Right (B) -->
+            <div id="zoneB_R" class="p-2 flex flex-col justify-between transition-colors">
+              <span class="self-start bg-rose-700/90 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full">🌸 ดอกจำปา • B</span>
+              <span class="self-start bg-slate-900/65 text-rose-100 text-[10px] font-semibold px-2 py-0.5 rounded-full">ช่อง 4</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick 2-Team Left/Right Wave Test Buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+          <button type="button" onclick="triggerCameraWaveChoice('A', 'A')" class="btn-tactile py-2 px-3 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-display font-bold text-xs sm:text-sm border border-sky-300">
+            🐘 ช้างน้อยโบกซ้าย (A)
+          </button>
+          <button type="button" onclick="triggerCameraWaveChoice('B', 'A')" class="btn-tactile py-2 px-3 rounded-xl bg-sky-200 hover:bg-sky-300 text-sky-950 font-display font-bold text-xs sm:text-sm border border-sky-400">
+            🐘 ช้างน้อยโบกขวา (B)
+          </button>
+          <button type="button" onclick="triggerCameraWaveChoice('A', 'B')" class="btn-tactile py-2 px-3 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-display font-bold text-xs sm:text-sm border border-rose-300">
+            🌸 ดอกจำปาโบกซ้าย (A)
+          </button>
+          <button type="button" onclick="triggerCameraWaveChoice('B', 'B')" class="btn-tactile py-2 px-3 rounded-xl bg-rose-200 hover:bg-rose-300 text-rose-950 font-display font-bold text-xs sm:text-sm border border-rose-400">
+            🌸 ดอกจำปาโบกขวา (B)
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Game Controls Row -->
+      <div class="glass-panel rounded-3xl p-2 flex flex-wrap items-center justify-center gap-2.5">
+        <button id="startTimerBtn" onclick="startRound()" class="btn-tactile px-6 py-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-base sm:text-lg shadow-[0_4px_0_#0f766e]">
+          ▶️ เริ่มเกม
+        </button>
+        <button id="pauseGameBtn" onclick="togglePauseGame()" class="btn-tactile px-4 py-2 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold text-sm sm:text-base shadow-[0_4px_0_#d97706]">
+          ⏸️ หยุดเกม
+        </button>
+        <button id="endGameBtn" onclick="endGameNow()" class="btn-tactile px-4 py-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-sm sm:text-base shadow-[0_4px_0_#be123c]">
+          ⏹️ จบเกม
+        </button>
+        <button type="button" onclick="backToWelcome()" class="btn-tactile px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-display font-bold text-sm sm:text-base border border-slate-300">
+          🏠 หน้าแรก
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary Screen -->
+    <section id="summaryScreen" class="hidden glass-panel rounded-[2rem] p-6 sm:p-10 text-center space-y-6">
+      <div class="text-6xl">🏆</div>
+      <h2 id="winnerBanner" class="font-display font-bold text-3xl sm:text-4xl text-slate-800">สรุปผลคะแนน!</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        <div class="bg-sky-50 border-4 border-sky-200 rounded-3xl p-5">
+          <div class="text-4xl">🐘</div>
+          <div class="font-display font-bold text-xl text-sky-900">ทีมช้างน้อย</div>
+          <div class="font-display font-bold text-3xl text-slate-800 my-1">⭐ <span id="finalScoreA">0</span> คะแนน</div>
+        </div>
+        <div class="bg-rose-50 border-4 border-rose-200 rounded-3xl p-5">
+          <div class="text-4xl">🌸</div>
+          <div class="font-display font-bold text-xl text-rose-900">ทีมดอกจำปา</div>
+          <div class="font-display font-bold text-3xl text-slate-800 my-1">⭐ <span id="finalScoreB">0</span> คะแนน</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3 justify-center">
+        <button onclick="startGame(currentLevel)" class="btn-tactile px-7 py-3.5 rounded-2xl bg-sky-500 text-white font-display font-bold text-lg">🔄 เล่นใหม่อีกครั้ง</button>
+        <button onclick="backToMenu()" class="btn-tactile px-7 py-3.5 rounded-2xl bg-slate-100 text-slate-800 font-display font-bold text-lg border-2 border-slate-200">🏠 เปลี่ยนระดับชั้น</button>
+      </div>
+    </section>
+
+    <!-- Bottom Animated Mekong River & Elephant Mascot Strip -->
+    <section aria-hidden="true" class="glass-panel rounded-3xl p-2 border-2 border-sky-200/90 bg-gradient-to-r from-sky-100/90 via-cyan-100/90 to-teal-100/90 relative overflow-hidden">
+      <div class="relative rounded-2xl border border-white/80 overflow-hidden flex flex-col justify-end">
+        <!-- Big Grassy Meadow Strip where Two Large 3D Chibi Elephant Mascots Walk & Run -->
+        <div class="relative h-36 sm:h-44 w-full bg-gradient-to-b from-sky-100 via-lime-200 to-emerald-400 border-b-2 border-amber-300/90 overflow-hidden">
+          <div class="absolute inset-x-0 bottom-0 flex justify-around text-lg sm:text-xl opacity-90 pointer-events-none select-none">
+            <span>🌿</span><span>🌼</span><span>🌱</span><span>🌿</span><span>🌸</span><span>🌻</span><span>🌿</span><span>🌼</span>
+          </div>
+
+          <!-- 3D Chibi Elephant #1 (Sky/Silver) -->
+          <div class="absolute inset-y-0 left-0 z-10 flex items-end pb-1 animate-chibi-elephant-a select-none">
+            <svg viewBox="0 0 220 150" class="w-44 h-32 sm:w-56 sm:h-40 drop-shadow-[0_12px_12px_rgba(15,23,42,0.3)]">
+              <defs>
+                <linearGradient id="chibiBodyA" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e0f2fe" />
+                  <stop offset="55%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#475569" />
+                </linearGradient>
+                <linearGradient id="chibiEarA" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#bae6fd" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+                <radialGradient id="chibiShadowA" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(15,23,42,0.34)" />
+                  <stop offset="100%" stop-color="rgba(15,23,42,0)" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="112" cy="140" rx="58" ry="7" fill="url(#chibiShadowA)" />
+              <g class="elephant-3d-leg-back">
+                <rect x="68" y="96" width="22" height="36" rx="11" fill="#64748b" />
+                <rect x="68" y="123" width="22" height="9" rx="4" fill="#f8fafc" />
+              </g>
+              <g class="elephant-3d-leg-front">
+                <rect x="132" y="96" width="22" height="36" rx="11" fill="#64748b" />
+                <rect x="132" y="123" width="22" height="9" rx="4" fill="#f8fafc" />
+              </g>
+              <path d="M54 84 Q34 90 38 110" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+              <ellipse cx="106" cy="84" rx="54" ry="38" fill="url(#chibiBodyA)" />
+              <g class="elephant-3d-leg-front">
+                <rect x="80" y="100" width="24" height="36" rx="12" fill="url(#chibiBodyA)" />
+                <rect x="80" y="127" width="24" height="9" rx="4" fill="#f8fafc" />
+              </g>
+              <g class="elephant-3d-leg-back">
+                <rect x="120" y="100" width="24" height="36" rx="12" fill="url(#chibiBodyA)" />
+                <rect x="120" y="127" width="24" height="9" rx="4" fill="#f8fafc" />
+              </g>
+              <circle cx="152" cy="66" r="36" fill="url(#chibiBodyA)" />
+              <g class="elephant-3d-trunk">
+                <path d="M174 72 Q206 78 200 112 Q196 124 184 120 Q177 118 180 108 Q184 92 166 86 Z" fill="url(#chibiBodyA)" />
+              </g>
+              <path d="M166 88 Q184 92 188 79" fill="none" stroke="#fffbeb" stroke-width="5.5" stroke-linecap="round" />
+              <g class="elephant-3d-ear">
+                <ellipse cx="128" cy="68" rx="20" ry="28" fill="url(#chibiEarA)" />
+              </g>
+              <circle cx="164" cy="58" r="6" fill="#0f172a" />
+              <circle cx="166" cy="55.5" r="2.2" fill="#ffffff" />
+              <ellipse cx="156" cy="72" rx="7" ry="4.5" fill="#fda4af" opacity="0.7" />
+              <ellipse cx="110" cy="60" rx="26" ry="10" fill="#ffffff" opacity="0.28" />
+            </svg>
+          </div>
+
+          <!-- 3D Chibi Elephant #2 (Rose/Warm Cream) -->
+          <div class="absolute inset-y-0 left-0 z-10 flex items-end pb-1 animate-chibi-elephant-b select-none">
+            <svg viewBox="0 0 220 150" class="w-44 h-32 sm:w-56 sm:h-40 drop-shadow-[0_12px_12px_rgba(15,23,42,0.3)]">
+              <defs>
+                <linearGradient id="chibiBodyB" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffe4e6" />
+                  <stop offset="55%" stop-color="#fda4af" />
+                  <stop offset="100%" stop-color="#be123c" />
+                </linearGradient>
+                <linearGradient id="chibiEarB" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fecdd3" />
+                  <stop offset="100%" stop-color="#e11d48" />
+                </linearGradient>
+                <radialGradient id="chibiShadowB" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(15,23,42,0.34)" />
+                  <stop offset="100%" stop-color="rgba(15,23,42,0)" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="112" cy="140" rx="58" ry="7" fill="url(#chibiShadowB)" />
+              <g class="elephant-3d-leg-back">
+                <rect x="68" y="96" width="22" height="36" rx="11" fill="#be123c" />
+                <rect x="68" y="123" width="22" height="9" rx="4" fill="#fff1f2" />
+              </g>
+              <g class="elephant-3d-leg-front">
+                <rect x="132" y="96" width="22" height="36" rx="11" fill="#be123c" />
+                <rect x="132" y="123" width="22" height="9" rx="4" fill="#fff1f2" />
+              </g>
+              <path d="M54 84 Q34 90 38 110" fill="none" stroke="#be123c" stroke-width="6" stroke-linecap="round" />
+              <ellipse cx="106" cy="84" rx="54" ry="38" fill="url(#chibiBodyB)" />
+              <g class="elephant-3d-leg-front">
+                <rect x="80" y="100" width="24" height="36" rx="12" fill="url(#chibiBodyB)" />
+                <rect x="80" y="127" width="24" height="9" rx="4" fill="#fff1f2" />
+              </g>
+              <g class="elephant-3d-leg-back">
+                <rect x="120" y="100" width="24" height="36" rx="12" fill="url(#chibiBodyB)" />
+                <rect x="120" y="127" width="24" height="9" rx="4" fill="#fff1f2" />
+              </g>
+              <circle cx="152" cy="66" r="36" fill="url(#chibiBodyB)" />
+              <g class="elephant-3d-trunk">
+                <path d="M174 72 Q206 78 200 112 Q196 124 184 120 Q177 118 180 108 Q184 92 166 86 Z" fill="url(#chibiBodyB)" />
+              </g>
+              <path d="M166 88 Q184 92 188 79" fill="none" stroke="#fffbeb" stroke-width="5.5" stroke-linecap="round" />
+              <g class="elephant-3d-ear">
+                <ellipse cx="128" cy="68" rx="20" ry="28" fill="url(#chibiEarB)" />
+              </g>
+              <circle cx="164" cy="58" r="6" fill="#0f172a" />
+              <circle cx="166" cy="55.5" r="2.2" fill="#ffffff" />
+              <ellipse cx="156" cy="72" rx="7" ry="4.5" fill="#fef08a" opacity="0.75" />
+              <ellipse cx="110" cy="60" rx="26" ry="10" fill="#ffffff" opacity="0.28" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Animated Flowing Mekong River at the Very Bottom -->
+        <div class="relative h-14 sm:h-16 w-full bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 overflow-hidden flex flex-col justify-between py-1">
+          <svg viewBox="0 0 1200 36" preserveAspectRatio="none" class="animate-river-current h-5 text-white/50 shrink-0" aria-hidden="true">
+            <path d="M0,18 Q75,4 150,18 T300,18 T450,18 T600,18 T750,18 T900,18 T1050,18 T1200,18 L1200,36 L0,36 Z" fill="currentColor"></path>
+            <path d="M1200,18 Q1275,4 1350,18 T1500,18 T1650,18 T1800,18 T1950,18 T2100,18 T2250,18 T2400,18 L2400,36 L1200,36 Z" fill="currentColor"></path>
+          </svg>
+          <div class="animate-river-ripple text-base sm:text-lg text-white/95 select-none whitespace-nowrap">
+            <div class="w-1/2 flex justify-around shrink-0 items-center">
+              <span>🌊</span><span>〰️</span><span>🐟</span><span>〰️</span><span>🛶</span><span>〰️</span><span>🌊</span><span>〰️</span>
+            </div>
+            <div class="w-1/2 flex justify-around shrink-0 items-center">
+              <span>🌊</span><span>〰️</span><span>🐟</span><span>〰️</span><span>🛶</span><span>〰️</span><span>🌊</span><span>〰️</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SVG = {
+      thaiFlag: `<svg viewBox="0 0 90 60" class="w-28 h-20 rounded-xl shadow border"><rect width="90" height="60" fill="#A51931"/><rect y="10" width="90" height="40" fill="#F4F5F8"/><rect y="20" width="90" height="20" fill="#2D2A4A"/></svg>`,
+      laoFlag: `<svg viewBox="0 0 90 60" class="w-28 h-20 rounded-xl shadow border"><rect width="90" height="60" fill="#CE1126"/><rect y="15" width="90" height="30" fill="#002868"/><circle cx="45" cy="30" r="12" fill="#FFFFFF"/></svg>`,
+      goldenShower: `<svg viewBox="0 0 100 100" class="w-24 h-24"><circle cx="50" cy="50" r="14" fill="#f59e0b"/><ellipse cx="50" cy="24" rx="13" ry="20" fill="#facc15"/><ellipse cx="50" cy="76" rx="13" ry="20" fill="#facc15"/><ellipse cx="24" cy="50" rx="20" ry="13" fill="#facc15"/><ellipse cx="76" cy="50" rx="20" ry="13" fill="#facc15"/></svg>`,
+      champaFlower: `<svg viewBox="0 0 100 100" class="w-24 h-24"><ellipse cx="50" cy="23" rx="14" ry="21" fill="#fff" stroke="#fde68a" stroke-width="2"/><ellipse cx="76" cy="42" rx="14" ry="21" transform="rotate(72 76 42)" fill="#fff" stroke="#fde68a" stroke-width="2"/><ellipse cx="66" cy="74" rx="14" ry="21" transform="rotate(144 66 74)" fill="#fff" stroke="#fde68a" stroke-width="2"/><ellipse cx="34" cy="74" rx="14" ry="21" transform="rotate(-144 34 74)" fill="#fff" stroke="#fde68a" stroke-width="2"/><ellipse cx="24" cy="42" rx="14" ry="21" transform="rotate(-72 24 42)" fill="#fff" stroke="#fde68a" stroke-width="2"/><circle cx="50" cy="50" r="12" fill="#facc15"/></svg>`,
+      emoji: (e, sub = '') => `<div class="flex flex-col items-center"><span class="text-6xl leading-none">${e}</span>${sub ? `<span class="mt-1 text-xs font-bold text-slate-600 bg-white/80 px-2 py-0.5 rounded-full">${sub}</span>` : ''}</div>`,
+      currency: (sym, code, bg) => `<div class="w-24 h-24 rounded-full ${bg} text-white flex flex-col items-center justify-center shadow border-4 border-white"><span class="font-display font-bold text-4xl leading-none">${sym}</span><span class="text-xs font-bold mt-1">${code}</span></div>`
+    };
+
+    const QUESTION_BANK = {
+      k2: {
+        label: 'อนุบาล – ป.2',
+        questions: [
+          { q: 'ข้อใดคือ "ธงชาติประเทศไทย"?', a: { label: 'ธงไตรรงค์', visual: SVG.thaiFlag }, b: { label: 'ธงวงกลมขาว', visual: SVG.laoFlag }, correct: 'A', explain: 'ธงชาติไทยมี 3 สี แดง ขาว น้ำเงิน' },
+          { q: 'ข้อใดคือ "ดอกจำปา" ดอกไม้ประจำชาติลาว?', a: { label: 'ดอกราชพฤกษ์', visual: SVG.goldenShower }, b: { label: 'ดอกจำปา', visual: SVG.champaFlower }, correct: 'B', explain: 'ดอกจำปา (ลีลาวดี) เป็นดอกไม้ประจำชาติลาว' },
+          { q: 'คำทักทายของชาว สปป. ลาว คือข้อใด?', a: { label: 'สวัสดี', visual: SVG.emoji('🙏', 'ไทย') }, b: { label: 'สบายดี', visual: SVG.emoji('😊', 'ลาว') }, correct: 'B', explain: 'ชาวลาวทักทายกันว่า "สบายดี"' },
+          { q: 'ข้อใดคือ "ธงชาติ สปป. ลาว"?', a: { label: 'ธงวงกลมขาว', visual: SVG.laoFlag }, b: { label: 'ธงไตรรงค์', visual: SVG.thaiFlag }, correct: 'A', explain: 'ธงชาติลาวมีวงกลมสีขาวแทนดวงจันทร์เหนือแม่น้ำโขง' },
+          { q: 'สัตว์ประจำชาติของประเทศไทยคือตัวอะไร?', a: { label: 'ช้างไทย', visual: SVG.emoji('🐘') }, b: { label: 'น้องแมว', visual: SVG.emoji('🐱') }, correct: 'A', explain: 'ช้างไทยเป็นสัตว์คู่บ้านคู่เมืองของไทย' },
+          { q: 'ดอกไม้ประจำชาติไทยสีเหลืองสดใสคือดอกอะไร?', a: { label: 'ดอกจำปา', visual: SVG.champaFlower }, b: { label: 'ดอกราชพฤกษ์', visual: SVG.goldenShower }, correct: 'B', explain: 'ดอกราชพฤกษ์ (ดอกคูน) เป็นดอกไม้ประจำชาติไทย' },
+          { q: 'คำว่า "ขอบใจ" ในภาษาลาวแปลว่าอะไร?', a: { label: 'ขอบคุณ', visual: SVG.emoji('🙏') }, b: { label: 'ลาก่อน', visual: SVG.emoji('👋') }, correct: 'A', explain: 'คำว่า "ขอบใจ" แปลว่า ขอบคุณ' },
+          { q: 'ผลไม้สีเหลืองหอมหวานยอดนิยมของทั้งไทยและลาวคือ?', a: { label: 'มะม่วง (หมากม่วง)', visual: SVG.emoji('🥭') }, b: { label: 'แอปเปิล', visual: SVG.emoji('🍎') }, correct: 'A', explain: 'มะม่วงภาษาลาวเรียกว่า "หมากม่วง"' },
+          { q: 'ประเทศไทยและลาวอยู่ใกล้กัน โดยมีอะไรไหลผ่านกลาง?', a: { label: 'แม่น้ำโขง', visual: SVG.emoji('🌊') }, b: { label: 'ภูเขาหิมะ', visual: SVG.emoji('🏔️') }, correct: 'A', explain: 'แม่น้ำโขงไหลผ่านกั้นพรมแดนไทยและลาว' },
+          { q: 'อาหารที่เป็นเอกลักษณ์คู่กันของคนไทย–ลาวคือ?', a: { label: 'ข้าวเหนียว', visual: SVG.emoji('🍚') }, b: { label: 'พิซซ่า', visual: SVG.emoji('🍕') }, correct: 'A', explain: 'ข้าวเหนียวเป็นอาหารหลักร่วมกันของทั้งสองฝั่งโขง' }
+        ]
+      },
+      p34: {
+        label: 'ป.3 – ป.4',
+        questions: [
+          { q: 'อาหารขึ้นชื่อของไทยที่มีรสเปรี้ยวเผ็ดและมีกุ้งคือ?', a: { label: 'ต้มยำกุ้ง', visual: SVG.emoji('🍲', 'ไทย') }, b: { label: 'ซุบหน่อไม้', visual: SVG.emoji('🥗', 'ลาว') }, correct: 'A', explain: 'ต้มยำกุ้งเป็นอาหารไทยที่โด่งดังทั่วโลก' },
+          { q: 'ข้อใดคือ "พระธาตุหลวง" สถานที่สำคัญของ สปป. ลาว?', a: { label: 'วัดพระแก้ว', visual: SVG.emoji('🏯', 'ไทย') }, b: { label: 'พระธาตุหลวง', visual: SVG.emoji('🛕', 'เวียงจันทน์') }, correct: 'B', explain: 'พระธาตุหลวงตั้งอยู่ที่นครหลวงเวียงจันทน์' },
+          { q: 'เมืองหลวงของ สปป. ลาว มีชื่อว่าอะไร?', a: { label: 'กรุงเทพมหานคร', visual: SVG.emoji('🏙️') }, b: { label: 'นครหลวงเวียงจันทน์', visual: SVG.emoji('🌆') }, correct: 'B', explain: 'เวียงจันทน์เป็นเมืองหลวงของ สปป. ลาว' },
+          { q: 'คำว่า "หมากหุ่ง" ในภาษาลาว ตรงกับผลไม้อะไร?', a: { label: 'มะละกอ', visual: SVG.emoji('🍈') }, b: { label: 'มะพร้าว', visual: SVG.emoji('🥥') }, correct: 'A', explain: 'ส้มตำในภาษาลาวเรียกว่า "ตำหมากหุ่ง"' },
+          { q: 'เครื่องดนตรีพื้นบ้านที่นิยมเป่าทั้งฝั่งไทยและลาวคือ?', a: { label: 'แคน', visual: SVG.emoji('🎶') }, b: { label: 'เปียโน', visual: SVG.emoji('🎹') }, correct: 'A', explain: 'แคนเป็นเครื่องดนตรีพื้นบ้านลุ่มน้ำโขง' },
+          { q: 'ประเพณีเล่นน้ำปีใหม่ไทยในเดือนเมษายนคืออะไร?', a: { label: 'สงกรานต์', visual: SVG.emoji('💦') }, b: { label: 'ลอยกระทง', visual: SVG.emoji('🪔') }, correct: 'A', explain: 'สงกรานต์ (ฝั่งลาวเรียกปีใหม่ลาว)' },
+          { q: 'สกุลเงินของประเทศไทยคือข้อใด?', a: { label: 'บาท (฿)', visual: SVG.currency('฿', 'THB', 'bg-sky-500') }, b: { label: 'กีบ (₭)', visual: SVG.currency('₭', 'LAK', 'bg-rose-500') }, correct: 'A', explain: 'ประเทศไทยใช้สกุลเงินบาท' },
+          { q: 'สะพานมิตรภาพไทย–ลาว แห่งแรกอยู่ที่จังหวัดใด?', a: { label: 'หนองคาย', visual: SVG.emoji('🌉') }, b: { label: 'เชียงราย', visual: SVG.emoji('⛰️') }, correct: 'A', explain: 'เชื่อม จ.หนองคาย กับนครหลวงเวียงจันทน์' },
+          { q: 'เมืองมรดกโลกของลาวที่มีการตักบาตรข้าวเหนียวคือ?', a: { label: 'หลวงพระบาง', visual: SVG.emoji('🛕') }, b: { label: 'ปากเซ', visual: SVG.emoji('🌿') }, correct: 'A', explain: 'หลวงพระบางเป็นเมืองมรดกโลกทางวัฒนธรรม' },
+          { q: 'ประเทศใดอยู่ติดกับประเทศไทยทางทิศตะวันออกเฉียงเหนือ?', a: { label: 'สปป. ลาว', visual: SVG.laoFlag }, b: { label: 'สิงคโปร์', visual: SVG.emoji('🦁') }, correct: 'A', explain: 'สปป. ลาว มีพรมแดนติดภาคเหนือและอีสานของไทย' }
+        ]
+      },
+      p56: {
+        label: 'ป.5 – ป.6',
+        questions: [
+          { q: 'ข้อใดคือสกุลเงินประจำชาติของ สปป. ลาว?', a: { label: 'บาท (THB)', visual: SVG.currency('฿', 'BAHT', 'bg-sky-500') }, b: { label: 'กีบ (LAK)', visual: SVG.currency('₭', 'KIP', 'bg-rose-500') }, correct: 'B', explain: 'สปป. ลาว ใช้สกุลเงิน "กีบ (₭)"' },
+          { q: 'ในอดีตดินแดน สปป. ลาว เคยชื่ออาณาจักรอะไร?', a: { label: 'อาณาจักรล้านช้าง', visual: SVG.emoji('🐘', 'ล้านช้าง') }, b: { label: 'อาณาจักรศรีวิชัย', visual: SVG.emoji('⛵', 'ศรีวิชัย') }, correct: 'A', explain: 'อาณาจักรล้านช้างเป็นรากเหง้าทางประวัติศาสตร์ลาว' },
+          { q: 'สปป. ลาว มีลักษณะภูมิประเทศพิเศษอย่างไรในอาเซียน?', a: { label: 'ไม่มีทางออกทะเล', visual: SVG.emoji('⛰️', 'Landlocked') }, b: { label: 'เป็นเกาะกลางทะเล', visual: SVG.emoji('🏝️', 'Island') }, correct: 'A', explain: 'ลาวเป็นประเทศเดียวในอาเซียนที่ไม่มีทางออกทะเล' },
+          { q: 'สัญลักษณ์รวงข้าวตรงกลางธงอาเซียนมีกี่ต้น?', a: { label: '10 ต้น', visual: SVG.emoji('🌾', '10 ประเทศ') }, b: { label: '5 ต้น', visual: SVG.emoji('🌿', '5 ประเทศ') }, correct: 'A', explain: 'รวงข้าว 10 ต้นหมายถึงประเทศสมาชิกอาเซียน' },
+          { q: 'แม่น้ำสายสำคัญที่เชื่อมโยงเศรษฐกิจไทย–ลาวคือ?', a: { label: 'แม่น้ำเจ้าพระยา', visual: SVG.emoji('🌊', 'เจ้าพระยา') }, b: { label: 'แม่น้ำโขง', visual: SVG.emoji('🌊', 'แม่น้ำโขง') }, correct: 'B', explain: 'แม่น้ำโขงเป็นสายน้ำแห่งมิตรภาพและเศรษฐกิจ' },
+          { q: 'สะพานมิตรภาพไทย–ลาว แห่งที่ 1 เชื่อมหนองคายกับเมืองใด?', a: { label: 'เวียงจันทน์', visual: SVG.emoji('🌉') }, b: { label: 'หลวงพระบาง', visual: SVG.emoji('⛰️') }, correct: 'A', explain: 'เชื่อม จ.หนองคาย กับนครหลวงเวียงจันทน์' },
+          { q: 'คำขวัญอาเซียน "One Vision, One Identity, One Community" แปลว่า?', a: { label: 'หนึ่งวิสัยทัศน์ฯ', visual: SVG.emoji('🤝') }, b: { label: 'หนึ่งประเทศหนึ่งสกุลเงิน', visual: SVG.emoji('💰') }, correct: 'A', explain: 'หนึ่งวิสัยทัศน์ หนึ่งเอกลักษณ์ หนึ่งประชาคม' },
+          { q: 'แหล่งมรดกโลกของไทยในภาคตะวันออกเฉียงเหนือตอนบนคือ?', a: { label: 'บ้านเชียง', visual: SVG.emoji('🏺') }, b: { label: 'สุโขทัย', visual: SVG.emoji('🛕') }, correct: 'A', explain: 'บ้านเชียง จ.อุดรธานี เป็นแหล่งโบราณคดีมรดกโลก' },
+          { q: 'อาหารและวัฒนธรรมใดสะท้อนสายสัมพันธ์สองฝั่งโขงชัดเจนที่สุด?', a: { label: 'ข้าวเหนียว ส้มตำ หมอลำ', visual: SVG.emoji('🎶') }, b: { label: 'ซูชิ ราเมน', visual: SVG.emoji('🍣') }, correct: 'A', explain: 'วัฒนธรรมลุ่มน้ำโขงมีความคล้ายคลึงกันมาก' },
+          { q: 'การร่วมกันดูแลแม่น้ำโขงตรงกับเสาหลักอาเซียนด้านใด?', a: { label: 'สังคมและวัฒนธรรม', visual: SVG.emoji('🌱') }, b: { label: 'การทหาร', visual: SVG.emoji('🛡️') }, correct: 'A', explain: 'สิ่งแวดล้อมอยู่ในเสาหลักสังคมและวัฒนธรรม' }
+        ]
+      }
+    };
+
+    let currentLevel = 'k2';
+    let qIndex = 0;
+    let scores = { A: 0, B: 0 };
+    let roundActive = false;
+    let roundPaused = false;
+    let roundScored = false;
+    let roundStartMs = 0;
+    let roundElapsedOffsetMs = 0;
+    const ROUND_DELAY_SECONDS = 15.0;
+    let stopwatchRaf = null;
+    let teamLocked = { A: false, B: false };
+    let teamWrong = { A: false, B: false };
+    let teamAnswers = { A: null, B: null };
+    let simultaneousRace = false; // false = first correct team steals +1 point, true = both teams answer & compare time
+    let isAutoPaused = false;
+    let autoTimeLeftMs = 2500;
+    let autoNextInterval = null;
+    let autoStartNextRound = true;
+    let autoPlayEnabled = true;
+    let autoRunGameActive = false;
+    let cameraRowsSwapped = false;
+
+    // Camera / Wave Detection state
+    let mediaStream = null;
+    let isCameraRunning = false;
+    let warmUpUntilMs = 0;
+    let motionCanvas = document.createElement('canvas');
+    let motionCtx = motionCanvas.getContext('2d', { willReadFrequently: true });
+    let prevFrameData = null;
+    let waveHistory = {
+      A: { L: [], R: [] },
+      B: { L: [], R: [] }
+    };
+    let lastWaveTriggerMs = { A: 0, B: 0 };
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // Confetti state
+    const confCanvas = document.getElementById('confetti-canvas');
+    const confCtx = confCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiRaf = null;
+
+    function resizeConfetti() {
+      confCanvas.width = window.innerWidth;
+      confCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ['#0284c7', '#e11d48', '#10b981', '#f59e0b', '#8b5cf6'];
+      for (let i = 0; i < 80; i++) {
+        confettiParticles.push({
+          x: Math.random() * confCanvas.width,
+          y: -15 - Math.random() * 50,
+          w: 7 + Math.random() * 7,
+          h: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10,
+          alpha: 1
+        });
+      }
+      if (!confettiRaf) tickConfetti();
+    }
+
+    function tickConfetti() {
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        if (p.y > confCanvas.height * 0.78) p.alpha -= 0.025;
+        confCtx.save();
+        confCtx.translate(p.x, p.y);
+        confCtx.rotate((p.rot * Math.PI) / 180);
+        confCtx.globalAlpha = Math.max(0, p.alpha);
+        confCtx.fillStyle = p.color;
+        confCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confCtx.restore();
+      });
+      confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < confCanvas.height + 20);
+      if (confettiParticles.length > 0) {
+        confettiRaf = requestAnimationFrame(tickConfetti);
+      } else {
+        confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+        confettiRaf = null;
+      }
+    }
+
+    // Audio SFX (Web Audio API)
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playTone(freq, dur = 0.14, type = 'sine', vol = 0.2) {
+      if (!soundEnabled) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function sfxStart() { playTone(880, 0.18, 'sine', 0.22); }
+    function sfxCorrect() {
+      playTone(523.25, 0.12, 'sine', 0.22);
+      setTimeout(() => playTone(659.25, 0.12, 'sine', 0.22), 100);
+      setTimeout(() => playTone(783.99, 0.28, 'triangle', 0.25), 200);
+    }
+    function sfxWrong() {
+      playTone(260, 0.16, 'sawtooth', 0.12);
+      setTimeout(() => playTone(200, 0.24, 'sawtooth', 0.12), 150);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+    }
+
+    // Modals & Toggles
+    function openGuide() {
+      const m = document.getElementById('guideModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeGuide() {
+      const m = document.getElementById('guideModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleRaceFormat() {
+      simultaneousRace = !simultaneousRace;
+      const btn = document.getElementById('raceFormatBtn');
+      btn.textContent = simultaneousRace
+        ? '🏁 รูปแบบ: แข่ง 2 ทีมพร้อมกัน'
+        : '⚡ รูปแบบ: แย่งไวสุด (1 ทีม)';
+      document.getElementById('liveTimerLabel').textContent = simultaneousRace
+        ? 'โหมดแข่ง 2 ทีมพร้อมกัน: ทั้งสองทีมกดตอบเพื่อเทียบเวลา'
+        : '✋ แข่งกันยกมือ! ทีมที่ยกมือตอบถูกก่อนชนะข้อนี้ (+1 คะแนน)';
+    }
+
+    function toggleAutoStartNextRound() {
+      autoStartNextRound = !autoStartNextRound;
+      document.getElementById('autoStartToggleBtn').textContent = autoStartNextRound
+        ? '⚡ จับเวลาอัตโนมัติ: เปิด'
+        : '⚡ จับเวลาอัตโนมัติ: ปิด';
+    }
+
+    function toggleAutoPlayMode() {
+      autoPlayEnabled = !autoPlayEnabled;
+      const btn = document.getElementById('autoPlayBtn');
+      if (btn) {
+        btn.textContent = autoPlayEnabled ? '🤖 เล่นอัตโนมัติ: เปิด' : '🤖 เล่นอัตโนมัติ: ปิด';
+      }
+      if (!autoPlayEnabled) {
+        autoRunGameActive = false;
+      } else if (roundActive || roundScored) {
+        autoRunGameActive = true;
+      }
+    }
+
+    function resetScoresOnly() {
+      scores = { A: 0, B: 0 };
+      renderScoreboard();
+    }
+
+    function renderScoreboard(bouncingTeam = null) {
+      const scoreAEl = document.getElementById('scoreA');
+      const scoreBEl = document.getElementById('scoreB');
+      scoreAEl.textContent = scores.A;
+      scoreBEl.textContent = scores.B;
+
+      if (bouncingTeam === 'A') {
+        scoreAEl.classList.remove('score-bounce');
+        void scoreAEl.offsetWidth;
+        scoreAEl.classList.add('score-bounce');
+      } else if (bouncingTeam === 'B') {
+        scoreBEl.classList.remove('score-bounce');
+        void scoreBEl.offsetWidth;
+        scoreBEl.classList.add('score-bounce');
+      }
+
+      const crownA = document.getElementById('crownA');
+      const crownB = document.getElementById('crownB');
+      const diffBadge = document.getElementById('leadDiffBadge');
+
+      crownA.classList.toggle('hidden', !(scores.A > scores.B));
+      crownB.classList.toggle('hidden', !(scores.B > scores.A));
+
+      if (scores.A > scores.B) {
+        diffBadge.textContent = `🐘 นำ +${scores.A - scores.B}`;
+        diffBadge.className = 'px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 font-bold text-xs';
+      } else if (scores.B > scores.A) {
+        diffBadge.textContent = `🌸 นำ +${scores.B - scores.A}`;
+        diffBadge.className = 'px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-bold text-xs';
+      } else {
+        diffBadge.textContent = `เสมอ (${scores.A}-${scores.B})`;
+        diffBadge.className = 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-bold text-xs';
+      }
+
+      const total = Math.max(1, scores.A + scores.B);
+      document.getElementById('raceBarA').style.width = `${(scores.A / total) * 100}%`;
+      document.getElementById('raceBarB').style.width = `${(scores.B / total) * 100}%`;
+    }
+
+    function setBuzzersDisabled(disabled) {
+      ['buzzerAA', 'buzzerAB', 'buzzerBA', 'buzzerBB'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = disabled;
+      });
+    }
+
+    // Game Flow
+    function enterLevelSelect() {
+      ensureAudio();
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('summaryScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+      const appHeader = document.getElementById('appHeader');
+      appHeader.classList.add('hidden');
+      appHeader.classList.remove('flex');
+    }
+
+    function startGame(level) {
+      ensureAudio();
+      clearInterval(autoNextInterval);
+      cancelAnimationFrame(stopwatchRaf);
+
+      currentLevel = level;
+      qIndex = 0;
+      scores = { A: 0, B: 0 };
+      renderScoreboard();
+
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('summaryScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      const appHeader = document.getElementById('appHeader');
+      appHeader.classList.remove('hidden');
+      appHeader.classList.add('flex');
+
+      const bank = QUESTION_BANK[level];
+      document.getElementById('levelBadge').textContent = bank.label;
+      document.getElementById('qTotalText').textContent = bank.questions.length;
+      autoRunGameActive = autoPlayEnabled;
+      autoStartNextRound = autoPlayEnabled;
+      document.getElementById('autoStartToggleBtn').textContent = autoStartNextRound
+        ? '⚡ จับเวลาอัตโนมัติ: เปิด'
+        : '⚡ จับเวลาอัตโนมัติ: ปิด';
+      loadQuestion(false);
+    }
+
+    function loadQuestion(autoStart = false) {
+      clearInterval(autoNextInterval);
+      cancelAnimationFrame(stopwatchRaf);
+
+      const q = QUESTION_BANK[currentLevel].questions[qIndex];
+      roundActive = false;
+      roundPaused = false;
+      roundScored = false;
+      roundElapsedOffsetMs = 0;
+      teamLocked = { A: false, B: false };
+      teamWrong = { A: false, B: false };
+      teamAnswers = { A: null, B: null };
+      resetCameraWaveState();
+
+      document.getElementById('resultPopup').classList.add('hidden');
+      document.getElementById('resultPopup').classList.remove('flex');
+
+      document.getElementById('qIndexText').textContent = qIndex + 1;
+      document.getElementById('questionText').textContent = q.q;
+      document.getElementById('optionLabelA').textContent = q.a.label;
+      document.getElementById('optionVisualA').innerHTML = q.a.visual;
+      document.getElementById('optionLabelB').textContent = q.b.label;
+      document.getElementById('optionVisualB').innerHTML = q.b.visual;
+
+      document.getElementById('timeDisplayA').textContent = '0.00 วิ';
+      document.getElementById('timeDisplayB').textContent = '0.00 วิ';
+      document.getElementById('roundDelayText').textContent = `${ROUND_DELAY_SECONDS.toFixed(1)} วิ`;
+      document.getElementById('roundDelayBar').style.width = '100%';
+      document.getElementById('pauseGameBtn').textContent = '⏸️ หยุดเกม';
+      document.getElementById('teamStatusA').textContent = 'รอปุ่มเริ่ม';
+      document.getElementById('teamStatusB').textContent = 'รอปุ่มเริ่ม';
+      setBuzzersDisabled(true);
+
+      const startBtn = document.getElementById('startTimerBtn');
+      const labelEl = document.getElementById('liveTimerLabel');
+
+      if (autoStart && autoPlayEnabled) {
+        startBtn.disabled = true;
+        startBtn.textContent = '⏱️ กำลังเล่น...';
+        startBtn.classList.add('opacity-60');
+        startRound();
+      } else {
+        startBtn.disabled = false;
+        startBtn.textContent = '▶️ เริ่มเกม';
+        startBtn.classList.remove('opacity-60', 'hidden');
+        labelEl.textContent = '🔒 ยังไม่เริ่ม! กรุณากดปุ่ม "เริ่มเกม" ก่อนจึงจะนับเวลาและตอบได้';
+      }
+    }
+
+    function startRound() {
+      if (roundActive) return;
+      ensureAudio();
+      autoRunGameActive = autoPlayEnabled;
+      autoStartNextRound = autoPlayEnabled;
+      document.getElementById('autoStartToggleBtn').textContent = autoStartNextRound
+        ? '⚡ จับเวลาอัตโนมัติ: เปิด'
+        : '⚡ จับเวลาอัตโนมัติ: ปิด';
+      roundActive = true;
+      roundPaused = false;
+      roundScored = false;
+      roundElapsedOffsetMs = 0;
+      teamLocked = { A: false, B: false };
+      teamWrong = { A: false, B: false };
+      teamAnswers = { A: null, B: null };
+      roundStartMs = performance.now();
+      warmUpUntilMs = isCameraRunning ? performance.now() + 1400 : 0;
+      resetCameraWaveState();
+
+      setBuzzersDisabled(false);
+      const startBtn = document.getElementById('startTimerBtn');
+      startBtn.disabled = true;
+      startBtn.textContent = '⏱️ กำลังเล่น...';
+      startBtn.classList.add('opacity-60');
+      document.getElementById('pauseGameBtn').textContent = '⏸️ หยุดเกม';
+      document.getElementById('timeDisplayA').textContent = '0.00 วิ';
+      document.getElementById('timeDisplayB').textContent = '0.00 วิ';
+      document.getElementById('roundDelayText').textContent = `${ROUND_DELAY_SECONDS.toFixed(1)} วิ`;
+      document.getElementById('roundDelayBar').style.width = '100%';
+      document.getElementById('teamStatusA').textContent = 'กำลังแข่ง...';
+      document.getElementById('teamStatusB').textContent = 'กำลังแข่ง...';
+      document.getElementById('liveTimerLabel').textContent = simultaneousRace
+        ? '⏱️ แข่ง 2 ทีมพร้อมกัน! มีเวลาหน่วง 15 วิ'
+        : '✋ ยกมือเลย! มีเวลาหน่วงตอบ 15 วิ (+1 คะแนน)';
+
+      sfxStart();
+      tickStopwatch();
+    }
+
+    function togglePauseGame() {
+      if (!roundActive && !roundPaused) return;
+      const pauseBtn = document.getElementById('pauseGameBtn');
+
+      if (!roundPaused) {
+        roundPaused = true;
+        roundActive = false;
+        roundElapsedOffsetMs += performance.now() - roundStartMs;
+        cancelAnimationFrame(stopwatchRaf);
+        setBuzzersDisabled(true);
+        pauseBtn.textContent = '▶️ เริ่มเกมต่อ';
+        document.getElementById('liveTimerLabel').textContent = '⏸️ หยุดเกมชั่วคราว (กด "เริ่มเกมต่อ" เพื่อไปต่อ)';
+      } else {
+        roundPaused = false;
+        roundActive = true;
+        roundStartMs = performance.now();
+        setBuzzersDisabled(false);
+        pauseBtn.textContent = '⏸️ หยุดเกม';
+        document.getElementById('liveTimerLabel').textContent = simultaneousRace
+          ? '⏱️ แข่ง 2 ทีมพร้อมกัน! มีเวลาหน่วง 15 วิ'
+          : '✋ ยกมือเลย! มีเวลาหน่วงตอบ 15 วิ (+1 คะแนน)';
+        tickStopwatch();
+      }
+    }
+
+    function tickStopwatch() {
+      if (!roundActive || roundPaused || roundScored) return;
+      const elapsedMs = roundElapsedOffsetMs + (performance.now() - roundStartMs);
+      const elapsedSec = elapsedMs / 1000;
+      const remainingSec = Math.max(0, ROUND_DELAY_SECONDS - elapsedSec);
+
+      if (!teamAnswers.A) {
+        document.getElementById('timeDisplayA').textContent = `${elapsedSec.toFixed(2)} วิ`;
+      }
+      if (!teamAnswers.B) {
+        document.getElementById('timeDisplayB').textContent = `${elapsedSec.toFixed(2)} วิ`;
+      }
+
+      document.getElementById('roundDelayText').textContent = `${remainingSec.toFixed(1)} วิ`;
+      document.getElementById('roundDelayBar').style.width = `${(remainingSec / ROUND_DELAY_SECONDS) * 100}%`;
+
+      if (remainingSec <= 0) {
+        finishRoundNoWinner();
+        return;
+      }
+
+      stopwatchRaf = requestAnimationFrame(tickStopwatch);
+    }
+
+    function handleCardClick(choice) {
+      if (!roundActive || roundPaused || roundScored) return;
+      if (!teamLocked.A) submitTeamAnswer('A', choice);
+      else if (!teamLocked.B) submitTeamAnswer('B', choice);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (!roundActive || roundPaused || roundScored) return;
+      const key = e.key.toLowerCase();
+      if (key === 'a') submitTeamAnswer('A', 'A');
+      else if (key === 's') submitTeamAnswer('A', 'B');
+      else if (e.key === 'ArrowLeft') submitTeamAnswer('B', 'A');
+      else if (e.key === 'ArrowRight') submitTeamAnswer('B', 'B');
+    });
+
+    function submitTeamAnswer(team, choice) {
+      if (!roundActive || roundPaused || roundScored) return;
+      if (teamLocked[team]) return;
+
+      const q = QUESTION_BANK[currentLevel].questions[qIndex];
+      const elapsedSec = (roundElapsedOffsetMs + (performance.now() - roundStartMs)) / 1000;
+      const isCorrect = choice === q.correct;
+
+      teamAnswers[team] = { choice, time: elapsedSec, isCorrect };
+      document.getElementById('timeDisplay' + team).textContent = `${elapsedSec.toFixed(2)} วิ`;
+
+      if (simultaneousRace) {
+        teamLocked[team] = true;
+        document.getElementById('teamStatus' + team).textContent = isCorrect ? 'ตอบแล้ว (ถูก)' : 'ตอบแล้ว (ผิด)';
+        if (teamLocked.A && teamLocked.B) {
+          roundScored = true;
+          roundActive = false;
+          cancelAnimationFrame(stopwatchRaf);
+          setBuzzersDisabled(true);
+
+          const a = teamAnswers.A;
+          const b = teamAnswers.B;
+          let winner = null;
+          if (a.isCorrect && b.isCorrect) winner = a.time <= b.time ? 'A' : 'B';
+          else if (a.isCorrect) winner = 'A';
+          else if (b.isCorrect) winner = 'B';
+
+          if (winner) {
+            scores[winner] += 1;
+            renderScoreboard(winner);
+            sfxCorrect();
+            launchConfetti();
+            const winnerName = winner === 'A' ? 'ทีมช้างน้อย' : 'ทีมดอกจำปา';
+            showCenterPopup('🎉', `ถูกต้อง! ${winnerName} ชนะ`, `⚡ ${winnerName} ได้ +1 คะแนน!`, q.explain, true);
+          } else {
+            sfxWrong();
+            showCenterPopup('😊', 'ยังไม่ถูกทั้ง 2 ทีม', `เฉลยคือฝั่ง ${q.correct === 'A' ? 'ซ้าย (A)' : 'ขวา (B)'}`, q.explain, false);
+          }
+        }
+        return;
+      }
+
+      // Default raise-hand steal mode: first correct team wins +1 point immediately
+      if (isCorrect) {
+        roundScored = true;
+        roundActive = false;
+        cancelAnimationFrame(stopwatchRaf);
+        setBuzzersDisabled(true);
+        scores[team] += 1;
+        renderScoreboard(team);
+        sfxCorrect();
+        launchConfetti();
+
+        const teamName = team === 'A' ? 'ทีมช้างน้อย' : 'ทีมดอกจำปา';
+        document.getElementById('teamStatus' + team).textContent = 'ชนะข้อนี้!';
+        showCenterPopup(
+          '🎉',
+          `ถูกต้อง! ${teamName} ชนะ`,
+          `⚡ ${teamName} ยกมือไวและถูก (${elapsedSec.toFixed(2)} วิ) +1 คะแนน!`,
+          q.explain,
+          true
+        );
+      } else {
+        teamLocked[team] = true;
+        teamWrong[team] = true;
+        document.getElementById('teamStatus' + team).textContent = 'ตอบผิด (รออีกทีม)';
+        sfxWrong();
+
+        if (teamLocked.A && teamLocked.B) {
+          roundScored = true;
+          roundActive = false;
+          cancelAnimationFrame(stopwatchRaf);
+          setBuzzersDisabled(true);
+          showCenterPopup(
+            '😊',
+            'ยังไม่ถูกทั้ง 2 ทีม',
+            `เฉลยคือฝั่ง ${q.correct === 'A' ? 'ซ้าย (A)' : 'ขวา (B)'}`,
+            q.explain,
+            false
+          );
+        } else {
+          const otherTeam = team === 'A' ? 'ทีมดอกจำปา' : 'ทีมช้างน้อย';
+          document.getElementById('liveTimerLabel').textContent = `❌ ผิด! เปิดโอกาสให้ ${otherTeam} แย่งเก็บคะแนน`;
+        }
+      }
+    }
+
+    function finishRoundNoWinner() {
+      if (roundScored) return;
+      roundScored = true;
+      roundActive = false;
+      cancelAnimationFrame(stopwatchRaf);
+      setBuzzersDisabled(true);
+      sfxWrong();
+
+      const q = QUESTION_BANK[currentLevel].questions[qIndex];
+      showCenterPopup(
+        '⏰',
+        'หมดเวลา 15 วินาที!',
+        `เฉลยคือฝั่ง ${q.correct === 'A' ? 'ซ้าย (A)' : 'ขวา (B)'}`,
+        q.explain,
+        false
+      );
+    }
+
+    function showCenterPopup(emoji, title, bannerText, explain, isHappy) {
+      const popup = document.getElementById('resultPopup');
+      const card = document.getElementById('resultPopupCard');
+      card.className = `bg-white rounded-[2rem] p-6 sm:p-8 max-w-lg w-full shadow-2xl border-4 ${isHappy ? 'border-emerald-300' : 'border-rose-300'} text-center space-y-4 animate-pop-center`;
+
+      document.getElementById('popupEmoji').textContent = emoji;
+      const titleEl = document.getElementById('popupTitle');
+      titleEl.textContent = title;
+      titleEl.className = `font-display font-bold text-3xl ${isHappy ? 'text-emerald-600' : 'text-rose-500'}`;
+      document.getElementById('popupBanner').textContent = bannerText;
+      document.getElementById('popupExplain').textContent = explain;
+
+      popup.classList.remove('hidden');
+      popup.classList.add('flex');
+
+      isAutoPaused = false;
+      autoTimeLeftMs = 2500;
+      document.getElementById('pauseAutoBtn').textContent = '⏸️ หยุดชั่วคราว';
+      document.getElementById('autoNextStatus').textContent = 'กำลังไปข้อต่อไปอัตโนมัติ...';
+      document.getElementById('autoNextCountdown').textContent = '2.5 วิ';
+      document.getElementById('autoNextBar').style.width = '100%';
+
+      clearInterval(autoNextInterval);
+      autoNextInterval = setInterval(() => {
+        if (isAutoPaused) return;
+        autoTimeLeftMs -= 50;
+        const pct = Math.max(0, (autoTimeLeftMs / 2500) * 100);
+        document.getElementById('autoNextBar').style.width = `${pct}%`;
+        document.getElementById('autoNextCountdown').textContent = `${Math.max(0, autoTimeLeftMs / 1000).toFixed(1)} วิ`;
+        if (autoTimeLeftMs <= 0) {
+          clearInterval(autoNextInterval);
+          goNextQuestionNow();
+        }
+      }, 50);
+    }
+
+    function togglePauseAutoNext() {
+      isAutoPaused = !isAutoPaused;
+      document.getElementById('pauseAutoBtn').textContent = isAutoPaused ? '▶️ เล่นต่อ' : '⏸️ หยุดชั่วคราว';
+      document.getElementById('autoNextStatus').textContent = isAutoPaused ? 'หยุดชั่วคราวแล้ว' : 'กำลังไปข้อต่อไปอัตโนมัติ...';
+    }
+
+    function goNextQuestionNow() {
+      clearInterval(autoNextInterval);
+      const total = QUESTION_BANK[currentLevel].questions.length;
+      if (qIndex + 1 >= total) {
+        showSummary();
+      } else {
+        qIndex += 1;
+        const shouldAutoRun = autoPlayEnabled && (autoRunGameActive || autoStartNextRound);
+        loadQuestion(shouldAutoRun);
+      }
+    }
+
+    function endGameNow() {
+      autoRunGameActive = false;
+      autoStartNextRound = true;
+      document.getElementById('autoStartToggleBtn').textContent = '⚡ จับเวลาอัตโนมัติ: เปิด';
+      showSummary();
+    }
+
+    function showSummary() {
+      autoRunGameActive = false;
+      roundActive = false;
+      cancelAnimationFrame(stopwatchRaf);
+      clearInterval(autoNextInterval);
+      document.getElementById('resultPopup').classList.add('hidden');
+      document.getElementById('resultPopup').classList.remove('flex');
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('summaryScreen').classList.remove('hidden');
+      const appHeader = document.getElementById('appHeader');
+      appHeader.classList.remove('hidden');
+      appHeader.classList.add('flex');
+
+      document.getElementById('finalScoreA').textContent = scores.A;
+      document.getElementById('finalScoreB').textContent = scores.B;
+      const banner = document.getElementById('winnerBanner');
+      if (scores.A > scores.B) banner.textContent = '🏆 ทีมช้างน้อยชนะเลิศ! 🎉';
+      else if (scores.B > scores.A) banner.textContent = '🏆 ทีมดอกจำปาชนะเลิศ! 🎉';
+      else banner.textContent = '🤝 เสมอกันอย่างสมศักดิ์ศรี! 🎉';
+      sfxCorrect();
+      launchConfetti();
+    }
+
+    function backToMenu() {
+      autoRunGameActive = false;
+      roundActive = false;
+      roundPaused = false;
+      roundScored = false;
+      cancelAnimationFrame(stopwatchRaf);
+      clearInterval(autoNextInterval);
+      setBuzzersDisabled(true);
+
+      const startBtn = document.getElementById('startTimerBtn');
+      if (startBtn) {
+        startBtn.disabled = false;
+        startBtn.textContent = '▶️ เริ่มเกม';
+        startBtn.classList.remove('opacity-60', 'hidden');
+      }
+      const pauseBtn = document.getElementById('pauseGameBtn');
+      if (pauseBtn) pauseBtn.textContent = '⏸️ หยุดเกม';
+
+      document.getElementById('guideModal').classList.add('hidden');
+      document.getElementById('guideModal').classList.remove('flex');
+      document.getElementById('resultPopup').classList.add('hidden');
+      document.getElementById('resultPopup').classList.remove('flex');
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('summaryScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+
+    function backToWelcome() {
+      autoRunGameActive = false;
+      roundActive = false;
+      roundPaused = false;
+      roundScored = false;
+      cancelAnimationFrame(stopwatchRaf);
+      clearInterval(autoNextInterval);
+      setBuzzersDisabled(true);
+
+      const startBtn = document.getElementById('startTimerBtn');
+      if (startBtn) {
+        startBtn.disabled = false;
+        startBtn.textContent = '▶️ เริ่มเกม';
+        startBtn.classList.remove('opacity-60', 'hidden');
+      }
+      const pauseBtn = document.getElementById('pauseGameBtn');
+      if (pauseBtn) pauseBtn.textContent = '⏸️ หยุดเกม';
+
+      document.getElementById('guideModal').classList.add('hidden');
+      document.getElementById('guideModal').classList.remove('flex');
+      document.getElementById('resultPopup').classList.add('hidden');
+      document.getElementById('resultPopup').classList.remove('flex');
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('summaryScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('welcomeScreen').classList.remove('hidden');
+      const appHeader = document.getElementById('appHeader');
+      appHeader.classList.add('hidden');
+      appHeader.classList.remove('flex');
+    }
+
+    // Camera Wave Detection (with Warm-up, Noise Filter & Sustained Wave)
+    function swapCameraTeams() {
+      cameraRowsSwapped = !cameraRowsSwapped;
+      const grid = document.getElementById('cameraGridRows');
+      const cols = [
+        document.getElementById('zoneA_L'),
+        document.getElementById('zoneA_R'),
+        document.getElementById('zoneB_L'),
+        document.getElementById('zoneB_R')
+      ];
+      const ordered = cameraRowsSwapped ? [cols[2], cols[3], cols[0], cols[1]] : cols;
+      ordered.forEach(el => grid.appendChild(el));
+      document.getElementById('camStatusText').textContent = cameraRowsSwapped
+        ? '🔀 สลับฝั่งกล้องแล้ว: ซ้าย = ดอกจำปา, ขวา = ช้างน้อย'
+        : '🔀 สลับฝั่งกล้องแล้ว: ซ้าย = ช้างน้อย, ขวา = ดอกจำปา';
+      resetCameraWaveState();
+    }
+
+    function resetCameraWaveState() {
+      prevFrameData = null;
+      waveHistory = {
+        A: { L: [], R: [] },
+        B: { L: [], R: [] }
+      };
+      lastWaveTriggerMs = { A: 0, B: 0 };
+      document.getElementById('rawDetailA').textContent = 'L:0 | R:0';
+      document.getElementById('rawDetailB').textContent = 'L:0 | R:0';
+      updateWaveMeters(0, 0, null, null);
+    }
+
+    function updateWaveMeters(pctA, pctB, sideA = null, sideB = null) {
+      const a = Math.max(0, Math.min(100, Math.round(pctA)));
+      const b = Math.max(0, Math.min(100, Math.round(pctB)));
+      document.getElementById('meterTextA').textContent = `${a}%`;
+      document.getElementById('meterTextB').textContent = `${b}%`;
+      document.getElementById('meterBarA').style.width = `${a}%`;
+      document.getElementById('meterBarB').style.width = `${b}%`;
+
+      document.getElementById('waveSideLabelA').textContent = sideA ? `เลือก: ฝั่ง${sideA === 'L' ? 'ซ้าย (A)' : 'ขวา (B)'}` : 'เลือก: รอโบก';
+      document.getElementById('waveSideLabelB').textContent = sideB ? `เลือก: ฝั่ง${sideB === 'L' ? 'ซ้าย (A)' : 'ขวา (B)'}` : 'เลือก: รอโบก';
+
+      document.getElementById('zoneA_L').classList.toggle('zone-wave-a', a >= 45 && sideA === 'L');
+      document.getElementById('zoneA_R').classList.toggle('zone-wave-a', a >= 45 && sideA === 'R');
+      document.getElementById('zoneB_L').classList.toggle('zone-wave-b', b >= 45 && sideB === 'L');
+      document.getElementById('zoneB_R').classList.toggle('zone-wave-b', b >= 45 && sideB === 'R');
+    }
+
+    async function toggleCamera() {
+      const panel = document.getElementById('cameraPanel');
+      const btn = document.getElementById('camBtn');
+      if (isCameraRunning) {
+        isCameraRunning = false;
+        if (mediaStream) {
+          mediaStream.getTracks().forEach(t => t.stop());
+          mediaStream = null;
+        }
+        panel.classList.add('hidden');
+        btn.textContent = '📷 เปิดกล้องโบกมือ';
+        return;
+      }
+
+      if (!navigator.mediaDevices?.getUserMedia) {
+        document.getElementById('camStatusText').textContent = 'เบราว์เซอร์นี้ไม่รองรับกล้อง';
+        panel.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        document.getElementById('camStatusText').textContent = '⏳ กำลังเปิดกล้อง...';
+        panel.classList.remove('hidden');
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        const video = document.getElementById('webcamVideo');
+        video.srcObject = mediaStream;
+        await video.play();
+
+        isCameraRunning = true;
+        warmUpUntilMs = performance.now() + 1400;
+        resetCameraWaveState();
+        btn.textContent = '📷 ปิดกล้องโบกมือ';
+        document.getElementById('camStatusText').textContent = '📷 กล้องพร้อมใช้งาน';
+        loopMotion();
+      } catch (err) {
+        isCameraRunning = false;
+        document.getElementById('camStatusText').textContent = '❌ ไม่สามารถเปิดกล้องได้ (ตรวจสอบสิทธิ์กล้อง)';
+        panel.classList.remove('hidden');
+      }
+    }
+
+    function loopMotion() {
+      if (!isCameraRunning) return;
+      const video = document.getElementById('webcamVideo');
+      const now = performance.now();
+
+      if (video.readyState >= 2) {
+        const w = 64, h = 48;
+        motionCanvas.width = w;
+        motionCanvas.height = h;
+        motionCtx.drawImage(video, 0, 0, w, h);
+        const curr = motionCtx.getImageData(0, 0, w, h).data;
+
+        if (!prevFrameData) {
+          prevFrameData = new Uint8ClampedArray(curr);
+        } else if (now < warmUpUntilMs) {
+          prevFrameData.set(curr);
+          document.getElementById('camStatusText').textContent = `⏳ กำลังปรับแสงกล้อง (${((warmUpUntilMs - now) / 1000).toFixed(1)} วิ)...`;
+          updateWaveMeters(0, 0);
+        } else {
+          document.getElementById('camStatusText').textContent = '📷 พร้อมตรวจจับการโบกมือ (โบกต่อเนื่องเพื่อยืนยัน)';
+          const sens = document.getElementById('sensitivitySelect').value;
+          const diffThreshold = sens === 'high' ? 55 : (sens === 'low' ? 95 : 75);
+          const minHits = sens === 'high' ? 3 : (sens === 'low' ? 6 : 4);
+
+          // 4 vertical columns across the full height (mirrored X so screen left->right matches 0..3)
+          let diffAL = 0, diffAR = 0, diffBL = 0, diffBR = 0;
+          const edgeMarginY = Math.max(2, Math.floor(h * 0.05));
+          for (let y = edgeMarginY; y < h - edgeMarginY; y++) {
+            for (let x = 0; x < w; x++) {
+              const i = (y * w + x) * 4;
+              const d = Math.abs(curr[i] - prevFrameData[i]) +
+                        Math.abs(curr[i + 1] - prevFrameData[i + 1]) +
+                        Math.abs(curr[i + 2] - prevFrameData[i + 2]);
+              if (d > diffThreshold) {
+                const mirroredX = w - 1 - x;
+                const col = Math.min(3, Math.floor((mirroredX / w) * 4));
+                const mappedCol = cameraRowsSwapped ? ((col + 2) % 4) : col;
+                if (mappedCol === 0) diffAL++;
+                else if (mappedCol === 1) diffAR++;
+                else if (mappedCol === 2) diffBL++;
+                else diffBR++;
+              }
+            }
+          }
+          prevFrameData.set(curr);
+
+          const waveGate = sens === 'high' ? 14 : (sens === 'low' ? 28 : 20);
+          const dominanceRatio = 1.25;
+          if (diffAL > waveGate && diffAL > diffAR * dominanceRatio) waveHistory.A.L.push(now);
+          if (diffAR > waveGate && diffAR > diffAL * dominanceRatio) waveHistory.A.R.push(now);
+          if (diffBL > waveGate && diffBL > diffBR * dominanceRatio) waveHistory.B.L.push(now);
+          if (diffBR > waveGate && diffBR > diffBL * dominanceRatio) waveHistory.B.R.push(now);
+
+          ['A', 'B'].forEach(team => {
+            waveHistory[team].L = waveHistory[team].L.filter(t => now - t <= 950);
+            waveHistory[team].R = waveHistory[team].R.filter(t => now - t <= 950);
+          });
+
+          const countAL = waveHistory.A.L.length;
+          const countAR = waveHistory.A.R.length;
+          const countBL = waveHistory.B.L.length;
+          const countBR = waveHistory.B.R.length;
+
+          document.getElementById('rawDetailA').textContent = `L:${countAL} | R:${countAR}`;
+          document.getElementById('rawDetailB').textContent = `L:${countBL} | R:${countBR}`;
+
+          const sideA = countAL === 0 && countAR === 0 ? null : (countAL >= countAR ? 'L' : 'R');
+          const sideB = countBL === 0 && countBR === 0 ? null : (countBL >= countBR ? 'L' : 'R');
+
+          const pctA = (Math.max(countAL, countAR) / minHits) * 100;
+          const pctB = (Math.max(countBL, countBR) / minHits) * 100;
+          updateWaveMeters(pctA, pctB, sideA, sideB);
+
+          // Require clear lead over the other team so one wave doesn't double-trigger Team B
+          const maxA = Math.max(countAL, countAR);
+          const maxB = Math.max(countBL, countBR);
+          if (roundActive && now - lastWaveTriggerMs.A > 1400 && maxA >= minHits && maxA >= maxB) {
+            const choiceA = countAL >= countAR ? 'A' : 'B';
+            lastWaveTriggerMs.A = now;
+            lastWaveTriggerMs.B = now;
+            waveHistory.A = { L: [], R: [] };
+            waveHistory.B = { L: [], R: [] };
+            triggerCameraWaveChoice(choiceA, 'A');
+          } else if (roundActive && now - lastWaveTriggerMs.B > 1400 && maxB >= minHits && maxB > maxA) {
+            const choiceB = countBL >= countBR ? 'A' : 'B';
+            lastWaveTriggerMs.A = now;
+            lastWaveTriggerMs.B = now;
+            waveHistory.A = { L: [], R: [] };
+            waveHistory.B = { L: [], R: [] };
+            triggerCameraWaveChoice(choiceB, 'B');
+          }
+        }
+      }
+
+      setTimeout(() => requestAnimationFrame(loopMotion), 66);
+    }
+
+    function triggerCameraWaveChoice(choice, raisingTeam = null) {
+      const q = QUESTION_BANK[currentLevel].questions[qIndex];
+      const noPenalty = document.getElementById('noPenaltyCheckbox').checked;
+      if (choice !== q.correct && noPenalty) {
+        document.getElementById('liveTimerLabel').textContent = '📷 ยังจับท่าไม่ชัด / ลองยกมืออีกครั้ง';
+        return;
+      }
+      const team = (raisingTeam && !teamLocked[raisingTeam])
+        ? raisingTeam
+        : (!teamLocked.A ? 'A' : (!teamLocked.B ? 'B' : null));
+      if (team) submitTeamAnswer(team, choice);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: 'Noto Sans Thai', 'Mali', sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    color: #1e293b;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Mali', 'Noto Sans Thai', sans-serif;
+  }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 28px -10px rgba(30, 41, 59, 0.14);
+}
+
+.mirror-view {
+  transform: scaleX(-1);
+}
+
+.btn-tactile {
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+}
+
+.btn-tactile:focus-visible {
+  outline: 3px solid rgba(2, 132, 199, 0.45);
+  outline-offset: 2px;
+}
+
+.zone-wave-a {
+  border-color: #0284c7 !important;
+  background-color: rgba(56, 189, 248, 0.38) !important;
+}
+
+.zone-wave-b {
+  border-color: #e11d48 !important;
+  background-color: rgba(251, 113, 133, 0.38) !important;
+}
+
+/* True 16:9 display stage that fits inside any laptop or monitor screen */
+.stage-16-9 {
+  width: 100%;
+  min-height: 100dvh;
+}
+
+@media (min-width: 768px) and (orientation: landscape) {
+  .stage-16-9 {
+    width: min(calc(100vw - 16px), calc((100dvh - 16px) * 16 / 9));
+    height: min(calc(100dvh - 16px), calc((100vw - 16px) * 9 / 16));
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.26);
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.22);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+/* Laptop-height tuning inside the 16:9 frame */
+.laptop-meadow-height {
+  height: clamp(3.5rem, 11dvh, 7.5rem);
+}
+.laptop-elephant-size {
+  width: clamp(5rem, 14dvh, 10.5rem);
+  height: clamp(3.4rem, 9.8dvh, 7rem);
+}
+.laptop-river-height {
+  height: clamp(2rem, 5dvh, 3rem);
+}
+.laptop-option-visual {
+  min-height: clamp(46px, 9dvh, 88px);
+}
+.laptop-cam-height {
+  max-height: clamp(104px, 18dvh, 175px);
+}
+
+@page {
+  size: 16in 9in landscape;
+  margin: 0.2in;
+}
+
+@keyframes popCenter {
+  0% {
+    transform: scale(0.55) translateY(14px);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.04) translateY(-2px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+.animate-pop-center {
+  animation: popCenter 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes wiggleCute {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg) scale(1.03);
+  }
+}
+.animate-wiggle-cute {
+  animation: wiggleCute 2.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes swayGentle {
+  0%, 100% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(3px) rotate(2deg);
+  }
+}
+.animate-sway-cute {
+  animation: swayGentle 2.8s ease-in-out infinite;
+}
+
+@keyframes runAcrossRight {
+  0% {
+    transform: translateX(-22px) translateY(0) scaleX(1) rotate(-3deg);
+  }
+  25% {
+    transform: translateX(4px) translateY(-5px) scaleX(1) rotate(3deg);
+  }
+  50% {
+    transform: translateX(26px) translateY(0) scaleX(-1) rotate(-3deg);
+  }
+  75% {
+    transform: translateX(4px) translateY(-5px) scaleX(-1) rotate(3deg);
+  }
+  100% {
+    transform: translateX(-22px) translateY(0) scaleX(1) rotate(-3deg);
+  }
+}
+.animate-run-elephant {
+  animation: runAcrossRight 3.8s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes runAcrossLeft {
+  0% {
+    transform: translateX(22px) translateY(0) scaleX(-1) rotate(3deg);
+  }
+  25% {
+    transform: translateX(-4px) translateY(-5px) scaleX(-1) rotate(-3deg);
+  }
+  50% {
+    transform: translateX(-26px) translateY(0) scaleX(1) rotate(3deg);
+  }
+  75% {
+    transform: translateX(-4px) translateY(-5px) scaleX(1) rotate(-3deg);
+  }
+  100% {
+    transform: translateX(22px) translateY(0) scaleX(-1) rotate(3deg);
+  }
+}
+.animate-run-flower {
+  animation: runAcrossLeft 3.8s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes riverCurrentShift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-river-current {
+  animation: riverCurrentShift 7.5s linear infinite;
+  display: flex;
+  width: 200%;
+}
+
+@keyframes riverRippleSlow {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.animate-river-ripple {
+  animation: riverRippleSlow 11s linear infinite;
+  display: flex;
+  width: 200%;
+}
+
+@keyframes chibiElephantWalkLeft {
+  0% {
+    transform: translateX(2%) translateY(0) scaleX(1);
+  }
+  14% {
+    transform: translateX(13%) translateY(-8px) scaleX(1) rotate(-2deg);
+  }
+  26% {
+    transform: translateX(25%) translateY(0) scaleX(1) rotate(1.5deg);
+  }
+  40% {
+    transform: translateX(38%) translateY(-8px) scaleX(1) rotate(-2deg);
+  }
+  49% {
+    transform: translateX(46%) translateY(0) scaleX(1);
+  }
+  50% {
+    transform: translateX(46%) translateY(0) scaleX(-1);
+  }
+  64% {
+    transform: translateX(32%) translateY(-8px) scaleX(-1) rotate(-2deg);
+  }
+  78% {
+    transform: translateX(16%) translateY(0) scaleX(-1) rotate(1.5deg);
+  }
+  90% {
+    transform: translateX(6%) translateY(-7px) scaleX(-1) rotate(-2deg);
+  }
+  99% {
+    transform: translateX(2%) translateY(0) scaleX(-1);
+  }
+  100% {
+    transform: translateX(2%) translateY(0) scaleX(1);
+  }
+}
+
+@keyframes chibiElephantWalkRight {
+  0% {
+    transform: translateX(76%) translateY(0) scaleX(-1);
+  }
+  14% {
+    transform: translateX(64%) translateY(-8px) scaleX(-1) rotate(2deg);
+  }
+  26% {
+    transform: translateX(52%) translateY(0) scaleX(-1) rotate(-1.5deg);
+  }
+  40% {
+    transform: translateX(44%) translateY(-7px) scaleX(-1) rotate(2deg);
+  }
+  49% {
+    transform: translateX(38%) translateY(0) scaleX(-1);
+  }
+  50% {
+    transform: translateX(38%) translateY(0) scaleX(1);
+  }
+  64% {
+    transform: translateX(52%) translateY(-8px) scaleX(1) rotate(2deg);
+  }
+  78% {
+    transform: translateX(66%) translateY(0) scaleX(1) rotate(-1.5deg);
+  }
+  90% {
+    transform: translateX(72%) translateY(-6px) scaleX(1) rotate(1.5deg);
+  }
+  99% {
+    transform: translateX(76%) translateY(0) scaleX(1);
+  }
+  100% {
+    transform: translateX(76%) translateY(0) scaleX(-1);
+  }
+}
+
+.animate-chibi-elephant-a {
+  animation: chibiElephantWalkLeft 11s ease-in-out infinite;
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+.animate-chibi-elephant-b {
+  animation: chibiElephantWalkRight 11s ease-in-out infinite;
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+@keyframes elephantLegFront {
+  0%, 100% {
+    transform: rotate(28deg);
+  }
+  50% {
+    transform: rotate(-28deg);
+  }
+}
+@keyframes elephantLegBack {
+  0%, 100% {
+    transform: rotate(-26deg);
+  }
+  50% {
+    transform: rotate(26deg);
+  }
+}
+@keyframes elephantTrunkSwing {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes elephantEarFlap {
+  0%, 100% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(-8deg) scaleX(0.9);
+  }
+}
+
+.elephant-3d-leg-front {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: elephantLegFront 0.62s ease-in-out infinite;
+}
+.elephant-3d-leg-back {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: elephantLegBack 0.62s ease-in-out infinite;
+}
+.elephant-3d-trunk {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: elephantTrunkSwing 1.24s ease-in-out infinite;
+}
+.elephant-3d-ear {
+  transform-box: fill-box;
+  transform-origin: top right;
+  animation: elephantEarFlap 1.24s ease-in-out infinite;
+}
+
+@keyframes scoreBounce {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.score-bounce {
+  animation: scoreBounce 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wiggle-cute,
+  .animate-sway-cute,
+  .animate-run-elephant,
+  .animate-run-flower,
+  .animate-river-current,
+  .animate-river-ripple,
+  .animate-chibi-elephant-a,
+  .animate-chibi-elephant-b,
+  .elephant-3d-leg-front,
+  .elephant-3d-leg-back,
+  .elephant-3d-trunk,
+  .elephant-3d-ear {
+    animation: none !important;
+  }
+}
