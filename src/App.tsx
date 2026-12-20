@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CameraWavePanel } from './components/CameraWavePanel';
 import { ConfettiCanvas } from './components/ConfettiCanvas';
+import { LeaderboardModal } from './components/LeaderboardModal';
 import { MekongRiverFooter } from './components/MekongRiverFooter';
 import { OptionVisual } from './components/OptionVisual';
 import {
@@ -10,6 +11,12 @@ import {
   type LevelKey,
   type TeamKey,
 } from './data/questions';
+import {
+  clearLeaderboard,
+  loadLeaderboard,
+  recordMatchToLeaderboard,
+  type LeaderboardEntry,
+} from './utils/leaderboard';
 import { ensureAudio, playClickSfx, playCorrectSfx, playStartSfx, playWrongSfx } from './utils/sound';
 
 type Screen = 'welcome' | 'level' | 'game' | 'summary';
@@ -69,6 +76,9 @@ export default function App() {
   const [cameraResetSignal, setCameraResetSignal] = useState(0);
   const [noPenalty, setNoPenalty] = useState(true);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>(() => loadLeaderboard());
+  const [leaderboardOpen, setLeaderboardOpen] = useState(false);
+  const [lastSavedIds, setLastSavedIds] = useState<string[]>([]);
   const [confettiTrigger, setConfettiTrigger] = useState(0);
 
   const [popup, setPopup] = useState<ResultPopupState>({
@@ -85,6 +95,7 @@ export default function App() {
   // Refs for accurate timer tracking and avoiding stale closures
   const roundStartRef = useRef(0);
   const roundElapsedOffsetRef = useRef(0);
+  const matchRecordedRef = useRef(false);
   const stopwatchRafRef = useRef<number | null>(null);
   const autoNextIntervalRef = useRef<number | null>(null);
   const roundActiveRef = useRef(roundActive);
@@ -168,6 +179,22 @@ export default function App() {
     setRoundActive(false);
     setRoundPaused(false);
     setPopup((prev) => ({ ...prev, open: false }));
+
+    if (!matchRecordedRef.current) {
+      matchRecordedRef.current = true;
+      const level = currentLevelRef.current;
+      const bank = QUESTION_BANK[level];
+      const { entries, addedIds } = recordMatchToLeaderboard({
+        level,
+        levelLabel: bank.label,
+        totalQuestions: bank.questions.length,
+        scores: scoresRef.current,
+        simultaneousRace: simultaneousRaceRef.current,
+      });
+      setLeaderboard(entries);
+      setLastSavedIds(addedIds);
+    }
+
     setScreen('summary');
     playCorrectSfx(soundEnabledRef.current);
     setConfettiTrigger((c) => c + 1);
@@ -541,6 +568,8 @@ export default function App() {
   const startGame = (level: LevelKey) => {
     ensureAudio();
     clearTimers();
+    matchRecordedRef.current = false;
+    setLastSavedIds([]);
     scoresRef.current = { A: 0, B: 0 };
     setScores({ A: 0, B: 0 });
     setScreen('game');
@@ -638,6 +667,18 @@ export default function App() {
   return (
     <div className="min-h-dvh w-full flex items-center justify-center md:p-2 text-slate-800 antialiased overflow-hidden">
       <ConfettiCanvas trigger={confettiTrigger} />
+
+      {/* High Score Leaderboard Modal */}
+      <LeaderboardModal
+        open={leaderboardOpen}
+        entries={leaderboard}
+        highlightIds={lastSavedIds}
+        onClose={() => setLeaderboardOpen(false)}
+        onClear={() => {
+          setLeaderboard(clearLeaderboard());
+          setLastSavedIds([]);
+        }}
+      />
 
       {/* Guide Modal */}
       {guideOpen && (
@@ -787,6 +828,13 @@ export default function App() {
               </button>
               <button
                 type="button"
+                onClick={() => setLeaderboardOpen(true)}
+                className="btn-tactile px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold text-xs border border-amber-200 whitespace-nowrap shrink-0"
+              >
+                🏆 อันดับ
+              </button>
+              <button
+                type="button"
                 onClick={() => setGuideOpen(true)}
                 className="btn-tactile px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 font-display font-bold text-xs whitespace-nowrap shrink-0"
               >
@@ -872,6 +920,13 @@ export default function App() {
               </button>
               <button
                 type="button"
+                onClick={() => setLeaderboardOpen(true)}
+                className="btn-tactile px-6 py-3.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold text-base sm:text-lg border-2 border-amber-300"
+              >
+                🏆 คะแนนสูงสุด{leaderboard.length > 0 ? ` (${leaderboard[0].score})` : ''}
+              </button>
+              <button
+                type="button"
                 onClick={() => setGuideOpen(true)}
                 className="btn-tactile px-6 py-3.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-display font-bold text-base sm:text-lg border-2 border-sky-200"
               >
@@ -895,6 +950,13 @@ export default function App() {
               <span className="text-xs sm:text-sm font-bold text-slate-500">
                 ขั้นตอนที่ 1: เลือกระดับชั้น
               </span>
+              <button
+                type="button"
+                onClick={() => setLeaderboardOpen(true)}
+                className="btn-tactile px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm border border-amber-200 whitespace-nowrap"
+              >
+                🏆 อันดับ
+              </button>
             </div>
             <div className="space-y-1.5">
               <h2 className="font-display font-bold text-2xl sm:text-4xl text-slate-800">
@@ -1240,39 +1302,82 @@ export default function App() {
 
         {/* Summary Screen */}
         {screen === 'summary' && (
-          <section className="glass-panel rounded-[2rem] p-6 sm:p-10 text-center space-y-5 my-auto">
-            <div className="text-5xl sm:text-6xl">🏆</div>
-            <h2 className="font-display font-bold text-2xl sm:text-4xl text-slate-800">
+          <section className="glass-panel rounded-[2rem] p-4 sm:p-6 text-center space-y-3.5 my-auto">
+            <div className="text-4xl sm:text-5xl">🏆</div>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-800">
               {winnerBanner}
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-              <div className="bg-sky-50 border-4 border-sky-200 rounded-3xl p-5">
-                <div className="text-4xl">🐘</div>
-                <div className="font-display font-bold text-xl text-sky-900">ทีมช้างน้อย</div>
-                <div className="font-display font-bold text-3xl text-slate-800 my-1 tabular-nums">
+            {lastSavedIds.length > 0 && (
+              <p className="text-xs sm:text-sm font-semibold text-emerald-700">
+                บันทึกสถิติลงกระดานคะแนนสูงสุดแล้ว
+              </p>
+            )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+              <div className="bg-sky-50 border-4 border-sky-200 rounded-3xl p-4">
+                <div className="text-3xl">🐘</div>
+                <div className="font-display font-bold text-lg text-sky-900">ทีมช้างน้อย</div>
+                <div className="font-display font-bold text-2xl sm:text-3xl text-slate-800 my-0.5 tabular-nums">
                   ⭐ {scores.A} คะแนน
                 </div>
               </div>
-              <div className="bg-rose-50 border-4 border-rose-200 rounded-3xl p-5">
-                <div className="text-4xl">🌸</div>
-                <div className="font-display font-bold text-xl text-rose-900">ทีมดอกจำปา</div>
-                <div className="font-display font-bold text-3xl text-slate-800 my-1 tabular-nums">
+              <div className="bg-rose-50 border-4 border-rose-200 rounded-3xl p-4">
+                <div className="text-3xl">🌸</div>
+                <div className="font-display font-bold text-lg text-rose-900">ทีมดอกจำปา</div>
+                <div className="font-display font-bold text-2xl sm:text-3xl text-slate-800 my-0.5 tabular-nums">
                   ⭐ {scores.B} คะแนน
                 </div>
               </div>
             </div>
-            <div className="flex flex-wrap gap-3 justify-center">
+            {leaderboard.length > 0 && (
+              <div className="max-w-2xl mx-auto bg-amber-50/75 border border-amber-200 rounded-2xl px-3.5 py-2.5 text-left">
+                <div className="flex items-center justify-between text-xs font-bold text-amber-900 mb-1.5">
+                  <span>อันดับสูงสุด (Top 3)</span>
+                  <button
+                    type="button"
+                    onClick={() => setLeaderboardOpen(true)}
+                    className="underline hover:text-amber-700"
+                  >
+                    ดูทั้งหมด ({leaderboard.length})
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                  {leaderboard.slice(0, 3).map((entry, idx) => (
+                    <div
+                      key={entry.id}
+                      className={`flex items-center justify-between gap-2 bg-white rounded-xl px-2.5 py-1.5 border border-amber-200/80 ${
+                        lastSavedIds.includes(entry.id) ? 'ring-2 ring-amber-400' : ''
+                      }`}
+                    >
+                      <span className="text-xs font-display font-bold text-slate-700 truncate">
+                        {idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉'} {entry.team === 'A' ? 'ช้างน้อย' : 'ดอกจำปา'}
+                      </span>
+                      <span className="text-xs font-display font-bold text-slate-900 tabular-nums shrink-0">
+                        {entry.score}/{entry.totalQuestions}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2.5 justify-center">
               <button
                 type="button"
                 onClick={() => startGame(currentLevel)}
-                className="btn-tactile px-7 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-lg"
+                className="btn-tactile px-6 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-base sm:text-lg"
               >
                 🔄 เล่นใหม่อีกครั้ง
               </button>
               <button
                 type="button"
+                onClick={() => setLeaderboardOpen(true)}
+                className="btn-tactile px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold text-base sm:text-lg"
+              >
+                🏆 ดูกระดานคะแนน
+              </button>
+              <button
+                type="button"
                 onClick={backToMenu}
-                className="btn-tactile px-7 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-display font-bold text-lg border-2 border-slate-200"
+                className="btn-tactile px-6 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-display font-bold text-base sm:text-lg border-2 border-slate-200"
               >
                 🏠 เปลี่ยนระดับชั้น
               </button>
