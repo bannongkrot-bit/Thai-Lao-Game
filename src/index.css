@@ -62,43 +62,41 @@
   background-color: rgba(251, 113, 133, 0.38) !important;
 }
 
-/* True 16:9 display stage that fits inside any laptop or monitor screen */
+/* Full laptop-screen layout (fills 100% width x 100dvh edge-to-edge) */
 .stage-16-9 {
   width: 100%;
   min-height: 100dvh;
 }
 
 @media (min-width: 768px) and (orientation: landscape) {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
   .stage-16-9 {
-    width: min(calc(100vw - 16px), calc((100dvh - 16px) * 16 / 9));
-    height: min(calc(100dvh - 16px), calc((100vw - 16px) * 9 / 16));
+    width: 100%;
+    height: 100dvh;
     min-height: 0;
-    aspect-ratio: 16 / 9;
-    border-radius: 1.5rem;
-    background: rgba(255, 255, 255, 0.26);
-    border: 2px solid rgba(255, 255, 255, 0.72);
-    box-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.22);
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow: hidden;
   }
 }
 
-/* Laptop-height tuning inside the 16:9 frame */
+/* Fluid height tuning so Question, Options, and Camera stay large and clear across laptop screens */
 .laptop-meadow-height {
-  height: clamp(3.5rem, 11dvh, 7.5rem);
+  container-type: inline-size;
+  height: clamp(2.85rem, 9.2dvh, 5.25rem);
 }
 .laptop-elephant-size {
-  width: clamp(5rem, 14dvh, 10.5rem);
-  height: clamp(3.4rem, 9.8dvh, 7rem);
+  width: clamp(4.25rem, 11.5dvh, 7.75rem);
+  height: clamp(2.85rem, 8dvh, 5.25rem);
 }
 .laptop-river-height {
-  height: clamp(2rem, 5dvh, 3rem);
+  height: clamp(2.45rem, 5.6dvh, 2.85rem);
 }
 .laptop-option-visual {
-  min-height: clamp(46px, 9dvh, 88px);
-}
-.laptop-cam-height {
-  max-height: clamp(104px, 18dvh, 175px);
+  min-height: clamp(44px, 9.5dvh, 92px);
 }
 
 @page {
@@ -223,84 +221,84 @@
 
 @keyframes chibiElephantWalkLeft {
   0% {
-    transform: translateX(2%) translateY(0) scaleX(1);
+    transform: translateX(3cqw) translateY(0) scaleX(1);
   }
-  14% {
-    transform: translateX(13%) translateY(-8px) scaleX(1) rotate(-2deg);
+  12% {
+    transform: translateX(13cqw) translateY(-7px) scaleX(1) rotate(-2deg);
   }
-  26% {
-    transform: translateX(25%) translateY(0) scaleX(1) rotate(1.5deg);
+  25% {
+    transform: translateX(24cqw) translateY(0) scaleX(1) rotate(1.5deg);
   }
-  40% {
-    transform: translateX(38%) translateY(-8px) scaleX(1) rotate(-2deg);
+  38% {
+    transform: translateX(36cqw) translateY(-7px) scaleX(1) rotate(-2deg);
   }
   49% {
-    transform: translateX(46%) translateY(0) scaleX(1);
+    transform: translateX(calc(46cqw - 100%)) translateY(0) scaleX(1);
   }
   50% {
-    transform: translateX(46%) translateY(0) scaleX(-1);
+    transform: translateX(calc(46cqw - 100%)) translateY(0) scaleX(-1);
   }
   64% {
-    transform: translateX(32%) translateY(-8px) scaleX(-1) rotate(-2deg);
+    transform: translateX(31cqw) translateY(-7px) scaleX(-1) rotate(-2deg);
   }
   78% {
-    transform: translateX(16%) translateY(0) scaleX(-1) rotate(1.5deg);
+    transform: translateX(17cqw) translateY(0) scaleX(-1) rotate(1.5deg);
   }
   90% {
-    transform: translateX(6%) translateY(-7px) scaleX(-1) rotate(-2deg);
+    transform: translateX(8cqw) translateY(-6px) scaleX(-1) rotate(-1.5deg);
   }
   99% {
-    transform: translateX(2%) translateY(0) scaleX(-1);
+    transform: translateX(3cqw) translateY(0) scaleX(-1);
   }
   100% {
-    transform: translateX(2%) translateY(0) scaleX(1);
+    transform: translateX(3cqw) translateY(0) scaleX(1);
   }
 }
 
 @keyframes chibiElephantWalkRight {
   0% {
-    transform: translateX(76%) translateY(0) scaleX(-1);
+    transform: translateX(calc(97cqw - 100%)) translateY(0) scaleX(-1);
   }
-  14% {
-    transform: translateX(64%) translateY(-8px) scaleX(-1) rotate(2deg);
+  12% {
+    transform: translateX(calc(86cqw - 100%)) translateY(-7px) scaleX(-1) rotate(2deg);
   }
-  26% {
-    transform: translateX(52%) translateY(0) scaleX(-1) rotate(-1.5deg);
+  25% {
+    transform: translateX(calc(74cqw - 100%)) translateY(0) scaleX(-1) rotate(-1.5deg);
   }
-  40% {
-    transform: translateX(44%) translateY(-7px) scaleX(-1) rotate(2deg);
+  38% {
+    transform: translateX(calc(62cqw - 100%)) translateY(-7px) scaleX(-1) rotate(2deg);
   }
   49% {
-    transform: translateX(38%) translateY(0) scaleX(-1);
+    transform: translateX(52cqw) translateY(0) scaleX(-1);
   }
   50% {
-    transform: translateX(38%) translateY(0) scaleX(1);
+    transform: translateX(52cqw) translateY(0) scaleX(1);
   }
   64% {
-    transform: translateX(52%) translateY(-8px) scaleX(1) rotate(2deg);
+    transform: translateX(calc(68cqw - 100%)) translateY(-7px) scaleX(1) rotate(2deg);
   }
   78% {
-    transform: translateX(66%) translateY(0) scaleX(1) rotate(-1.5deg);
+    transform: translateX(calc(82cqw - 100%)) translateY(0) scaleX(1) rotate(-1.5deg);
   }
   90% {
-    transform: translateX(72%) translateY(-6px) scaleX(1) rotate(1.5deg);
+    transform: translateX(calc(91cqw - 100%)) translateY(-6px) scaleX(1) rotate(1.5deg);
   }
   99% {
-    transform: translateX(76%) translateY(0) scaleX(1);
+    transform: translateX(calc(97cqw - 100%)) translateY(0) scaleX(1);
   }
   100% {
-    transform: translateX(76%) translateY(0) scaleX(-1);
+    transform: translateX(calc(97cqw - 100%)) translateY(0) scaleX(-1);
   }
 }
 
 .animate-chibi-elephant-a {
-  animation: chibiElephantWalkLeft 11s ease-in-out infinite;
+  animation: chibiElephantWalkLeft 14s ease-in-out infinite;
   display: inline-flex;
   align-items: flex-end;
 }
 
 .animate-chibi-elephant-b {
-  animation: chibiElephantWalkRight 11s ease-in-out infinite;
+  animation: chibiElephantWalkRight 14s ease-in-out infinite;
   display: inline-flex;
   align-items: flex-end;
 }

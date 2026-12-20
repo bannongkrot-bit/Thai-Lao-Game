@@ -665,7 +665,7 @@ export default function App() {
       : '🤝 เสมอกันอย่างสมศักดิ์ศรี! 🎉';
 
   return (
-    <div className="min-h-dvh w-full flex items-center justify-center md:p-2 text-slate-800 antialiased overflow-hidden">
+    <div className="min-h-dvh w-full flex flex-col text-slate-800 antialiased overflow-x-hidden">
       <ConfettiCanvas trigger={confettiTrigger} />
 
       {/* High Score Leaderboard Modal */}
@@ -792,24 +792,25 @@ export default function App() {
         </div>
       )}
 
-      <main className="stage-16-9 px-2.5 sm:px-4 py-2 flex flex-col gap-1.5 sm:gap-2">
+      <main className="stage-16-9 flex flex-col">
+        <div className="flex-1 min-h-0 w-full flex flex-col gap-1.5 px-2.5 sm:px-3.5 pt-1.5 pb-1 overflow-y-auto overflow-x-hidden">
         {/* Compact Laptop-Fit Header */}
         {showHeader && (
-          <header className="glass-panel rounded-2xl sm:rounded-3xl px-3.5 sm:px-5 py-2 flex flex-col lg:flex-row items-center justify-between gap-2 shrink-0">
-            <div className="flex items-center gap-2.5 shrink-0">
-              <span className="text-2xl sm:text-3xl animate-run-elephant">🐘</span>
+          <header className="glass-panel rounded-2xl px-3 sm:px-4 py-1.5 flex flex-col xl:flex-row items-center justify-between gap-1.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="text-xl sm:text-2xl animate-run-elephant">🐘</span>
               <div className="leading-tight">
-                <h1 className="font-display font-bold text-base sm:text-lg xl:text-xl text-slate-800 whitespace-nowrap">
+                <h1 className="font-display font-bold text-sm sm:text-base xl:text-lg text-slate-800 whitespace-nowrap">
                   เกมสายสัมพันธ์สองฝั่งโขง: <span className="text-sky-600">"ไทย – ลาว"</span>
                 </h1>
-                <p className="text-[11px] text-slate-500 font-medium hidden sm:block whitespace-nowrap">
+                <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium hidden sm:block whitespace-nowrap">
                   แข่งกันยกมือ • ใครตอบถูกชนะข้อนั้นทันที • เล่นต่อเนื่องอัตโนมัติ
                 </p>
               </div>
-              <span className="text-2xl sm:text-3xl animate-run-flower">🌸</span>
+              <span className="text-xl sm:text-2xl animate-run-flower">🌸</span>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-center gap-1">
               <button
                 type="button"
                 onClick={backToWelcome}
@@ -877,140 +878,144 @@ export default function App() {
 
         {/* Welcome Cover Screen */}
         {screen === 'welcome' && (
-          <section className="glass-panel rounded-[2rem] p-6 sm:p-10 text-center space-y-5 my-auto flex flex-col items-center justify-center relative overflow-hidden">
-            <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-900 border border-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold">
-              <span>🌊</span>
-              <span>กิจกรรมอาเซียนสองฝั่งแม่น้ำโขง</span>
-              <span>🤝</span>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center justify-center gap-5 text-4xl sm:text-6xl select-none overflow-hidden py-1">
-                <span className="inline-block animate-run-elephant">🐘</span>
-                <span className="inline-block animate-sway-cute">🇹🇭</span>
-                <span className="inline-block animate-sway-cute" style={{ animationDelay: '0.6s' }}>
-                  🇱🇦
-                </span>
-                <span className="inline-block animate-run-flower">🌸</span>
+          <div className="flex-1 min-h-0 flex items-center justify-center">
+            <section className="glass-panel rounded-[2rem] w-full p-5 sm:p-7 xl:p-8 text-center space-y-3 sm:space-y-4 flex flex-col items-center justify-center relative overflow-hidden">
+              <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-900 border border-amber-300 px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold">
+                <span>🌊</span>
+                <span>กิจกรรมอาเซียนสองฝั่งแม่น้ำโขง</span>
+                <span>🤝</span>
               </div>
-              <h2 className="font-display font-bold text-3xl sm:text-5xl text-slate-800 leading-tight [text-wrap:balance]">
-                เกมสายสัมพันธ์สองฝั่งโขง:
-                <br />
-                <span className="text-sky-600 inline-block animate-sway-cute">"ไทย</span> –{' '}
-                <span
-                  className="text-rose-500 inline-block animate-sway-cute"
-                  style={{ animationDelay: '0.5s' }}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-center gap-4 text-3xl sm:text-5xl select-none overflow-hidden py-0.5">
+                  <span className="inline-block animate-run-elephant">🐘</span>
+                  <span className="inline-block animate-sway-cute">🇹🇭</span>
+                  <span className="inline-block animate-sway-cute" style={{ animationDelay: '0.6s' }}>
+                    🇱🇦
+                  </span>
+                  <span className="inline-block animate-run-flower">🌸</span>
+                </div>
+                <h2 className="font-display font-bold text-2xl sm:text-4xl xl:text-5xl text-slate-800 leading-tight [text-wrap:balance]">
+                  เกมสายสัมพันธ์สองฝั่งโขง:
+                  <br />
+                  <span className="text-sky-600 inline-block animate-sway-cute">"ไทย</span> –{' '}
+                  <span
+                    className="text-rose-500 inline-block animate-sway-cute"
+                    style={{ animationDelay: '0.5s' }}
+                  >
+                    ลาว"
+                  </span>
+                </h2>
+                <p className="text-slate-600 text-xs sm:text-base max-w-2xl mx-auto">
+                  แข่งความไว 2 ทีม • ทีมช้างน้อย vs ทีมดอกจำปา • รองรับการคลิก คีย์ลัด และกล้องโบกมือ
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    ensureAudio();
+                    setScreen('level');
+                  }}
+                  className="btn-tactile animate-wiggle-cute px-7 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-display font-bold text-base sm:text-lg shadow-[0_4px_0_#0f766e]"
                 >
-                  ลาว"
-                </span>
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-lg max-w-2xl mx-auto">
-                แข่งความไว 2 ทีม • ทีมช้างน้อย vs ทีมดอกจำปา • รองรับการคลิก คีย์ลัด และกล้องโบกมือ
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => {
-                  ensureAudio();
-                  setScreen('level');
-                }}
-                className="btn-tactile animate-wiggle-cute px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-display font-bold text-lg sm:text-xl shadow-[0_5px_0_#0f766e]"
-              >
-                🚀 เข้าสู่หน้าเลือกระดับชั้น
-              </button>
-              <button
-                type="button"
-                onClick={() => setLeaderboardOpen(true)}
-                className="btn-tactile px-6 py-3.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold text-base sm:text-lg border-2 border-amber-300"
-              >
-                🏆 คะแนนสูงสุด{leaderboard.length > 0 ? ` (${leaderboard[0].score})` : ''}
-              </button>
-              <button
-                type="button"
-                onClick={() => setGuideOpen(true)}
-                className="btn-tactile px-6 py-3.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-display font-bold text-base sm:text-lg border-2 border-sky-200"
-              >
-                ❓ วิธีเล่น
-              </button>
-            </div>
-          </section>
+                  🚀 เข้าสู่หน้าเลือกระดับชั้น
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLeaderboardOpen(true)}
+                  className="btn-tactile px-5 py-2.5 sm:py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold text-sm sm:text-base border-2 border-amber-300"
+                >
+                  🏆 คะแนนสูงสุด{leaderboard.length > 0 ? ` (${leaderboard[0].score})` : ''}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGuideOpen(true)}
+                  className="btn-tactile px-5 py-2.5 sm:py-3 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-display font-bold text-sm sm:text-base border-2 border-sky-200"
+                >
+                  ❓ วิธีเล่น
+                </button>
+              </div>
+            </section>
+          </div>
         )}
 
         {/* Level Select Screen */}
         {screen === 'level' && (
-          <section className="glass-panel rounded-[2rem] p-5 sm:p-8 text-center space-y-5 my-auto">
-            <div className="flex items-center justify-between gap-2 max-w-4xl mx-auto">
-              <button
-                type="button"
-                onClick={backToWelcome}
-                className="btn-tactile px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm"
-              >
-                ← หน้าแรก
-              </button>
-              <span className="text-xs sm:text-sm font-bold text-slate-500">
-                ขั้นตอนที่ 1: เลือกระดับชั้น
-              </span>
-              <button
-                type="button"
-                onClick={() => setLeaderboardOpen(true)}
-                className="btn-tactile px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm border border-amber-200 whitespace-nowrap"
-              >
-                🏆 อันดับ
-              </button>
-            </div>
-            <div className="space-y-1.5">
-              <h2 className="font-display font-bold text-2xl sm:text-4xl text-slate-800">
-                เลือกระดับชั้นเพื่อเริ่มแข่งความไว 2 ทีม
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base">
-                รองรับนักเรียนตั้งแต่อนุบาล – ป.6 • คลิกการ์ด / ใช้คีย์ลัด / โบกมือผ่านกล้อง
-              </p>
-            </div>
+          <div className="flex-1 min-h-0 flex items-center justify-center">
+            <section className="glass-panel rounded-[2rem] w-full p-4 sm:p-6 xl:p-7 text-center space-y-3 sm:space-y-4">
+              <div className="flex items-center justify-between gap-2 max-w-4xl mx-auto">
+                <button
+                  type="button"
+                  onClick={backToWelcome}
+                  className="btn-tactile px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm"
+                >
+                  ← หน้าแรก
+                </button>
+                <span className="text-xs sm:text-sm font-bold text-slate-500">
+                  ขั้นตอนที่ 1: เลือกระดับชั้น
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLeaderboardOpen(true)}
+                  className="btn-tactile px-3 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm border border-amber-200 whitespace-nowrap"
+                >
+                  🏆 อันดับ
+                </button>
+              </div>
+              <div className="space-y-1">
+                <h2 className="font-display font-bold text-xl sm:text-3xl xl:text-4xl text-slate-800 leading-tight">
+                  เลือกระดับชั้นเพื่อเริ่มแข่งความไว 2 ทีม
+                </h2>
+                <p className="text-slate-600 text-xs sm:text-sm">
+                  รองรับนักเรียนตั้งแต่อนุบาล – ป.6 • คลิกการ์ด / ใช้คีย์ลัด / โบกมือผ่านกล้อง
+                </p>
+              </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
-              {LEVEL_ORDER.map((key) => {
-                const bank = QUESTION_BANK[key];
-                const styles =
-                  bank.accent === 'sky'
-                    ? 'from-sky-50 hover:from-sky-100 border-sky-200 hover:border-sky-400 text-sky-700 badge-sky'
-                    : bank.accent === 'amber'
-                    ? 'from-amber-50 hover:from-amber-100 border-amber-200 hover:border-amber-400 text-amber-700'
-                    : 'from-rose-50 hover:from-rose-100 border-rose-200 hover:border-rose-400 text-rose-700';
-                const badgeBg =
-                  bank.accent === 'sky'
-                    ? 'bg-sky-500'
-                    : bank.accent === 'amber'
-                    ? 'bg-amber-500'
-                    : 'bg-rose-500';
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => startGame(key)}
-                    className={`btn-tactile bg-gradient-to-br to-white border-4 rounded-3xl p-5 sm:p-6 text-center ${styles}`}
-                  >
-                    <div className="text-4xl sm:text-5xl mb-2">{bank.icon}</div>
-                    <div className="font-display font-bold text-xl">{bank.label}</div>
-                    <div className="text-xs text-slate-500 mt-1">{bank.subtitle}</div>
-                    <div
-                      className={`mt-3 inline-block ${badgeBg} text-white text-xs font-bold px-3 py-1 rounded-full`}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto">
+                {LEVEL_ORDER.map((key) => {
+                  const bank = QUESTION_BANK[key];
+                  const styles =
+                    bank.accent === 'sky'
+                      ? 'from-sky-50 hover:from-sky-100 border-sky-200 hover:border-sky-400 text-sky-700'
+                      : bank.accent === 'amber'
+                      ? 'from-amber-50 hover:from-amber-100 border-amber-200 hover:border-amber-400 text-amber-700'
+                      : 'from-rose-50 hover:from-rose-100 border-rose-200 hover:border-rose-400 text-rose-700';
+                  const badgeBg =
+                    bank.accent === 'sky'
+                      ? 'bg-sky-500'
+                      : bank.accent === 'amber'
+                      ? 'bg-amber-500'
+                      : 'bg-rose-500';
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => startGame(key)}
+                      className={`btn-tactile bg-gradient-to-br to-white border-4 rounded-3xl p-3.5 sm:p-5 text-center ${styles}`}
                     >
-                      {bank.questions.length} ข้อ
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
+                      <div className="text-3xl sm:text-4xl xl:text-5xl mb-1.5">{bank.icon}</div>
+                      <div className="font-display font-bold text-lg sm:text-xl">{bank.label}</div>
+                      <div className="text-xs text-slate-500 mt-0.5">{bank.subtitle}</div>
+                      <div
+                        className={`mt-2.5 inline-block ${badgeBg} text-white text-xs font-bold px-3 py-0.5 rounded-full`}
+                      >
+                        {bank.questions.length} ข้อ
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          </div>
         )}
 
         {/* Game Screen */}
         {screen === 'game' && (
-          <section className="flex-1 flex flex-col gap-2 min-h-0">
+          <section className="flex-1 flex flex-col gap-1.5 min-h-0">
             {/* Scoreboard & Stopwatch */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-2 items-stretch shrink-0">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-1.5 items-stretch shrink-0">
               {/* Team A */}
-              <div className="glass-panel rounded-2xl sm:rounded-3xl px-3.5 py-2 border-2 border-sky-300 bg-sky-50/90 flex items-center justify-between gap-2">
+              <div className="glass-panel rounded-2xl px-3 py-1.5 border-2 border-sky-300 bg-sky-50/90 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="text-3xl">🐘</span>
                   <div>
@@ -1045,7 +1050,7 @@ export default function App() {
               </div>
 
               {/* Center Info */}
-              <div className="glass-panel rounded-2xl sm:rounded-3xl px-3 py-2 flex flex-col items-center justify-center text-center gap-1">
+              <div className="glass-panel rounded-2xl px-3 py-1.5 flex flex-col items-center justify-center text-center gap-0.5">
                 <div className="flex flex-wrap items-center justify-center gap-1.5">
                   <button
                     type="button"
@@ -1108,7 +1113,7 @@ export default function App() {
               </div>
 
               {/* Team B */}
-              <div className="glass-panel rounded-2xl sm:rounded-3xl px-3.5 py-2 border-2 border-rose-300 bg-rose-50/90 flex items-center justify-between gap-2">
+              <div className="glass-panel rounded-2xl px-3 py-1.5 border-2 border-rose-300 bg-rose-50/90 flex items-center justify-between gap-2">
                 <div className="text-left shrink-0">
                   <div className="text-[11px] font-bold text-rose-500">เวลา</div>
                   <div className="font-display font-bold text-xl sm:text-2xl text-rose-800 tabular-nums">
@@ -1143,175 +1148,194 @@ export default function App() {
               </div>
             </div>
 
-            {/* Question Card */}
-            <div className="glass-panel rounded-2xl sm:rounded-3xl px-3 sm:px-5 py-2 sm:py-2.5 text-center border-2 border-amber-200 shrink-0">
-              <div className="flex items-center justify-between text-[10px] sm:text-xs font-bold mb-1 text-slate-600">
-                <span className="text-sky-700">🐘 ฝั่งซ้าย: ทีมช้างน้อย (ไทย)</span>
-                <span className="text-amber-700">🌊 แบ่ง 2 ฝั่งโขง</span>
-                <span className="text-rose-700">🌸 ฝั่งขวา: ทีมดอกจำปา (ลาว)</span>
-              </div>
-              <h2 className="font-display font-bold text-base sm:text-xl xl:text-2xl text-slate-800 leading-snug">
-                {currentQ.q}
-              </h2>
-            </div>
-
-            {/* Option Cards */}
-            <div className="relative grid grid-cols-2 gap-2.5 sm:gap-4 flex-1 min-h-[120px]">
-              <div className="hidden sm:flex items-center justify-center pointer-events-none absolute inset-y-2 left-1/2 -translate-x-1/2 z-10">
-                <div className="h-full w-1 rounded-full bg-gradient-to-b from-sky-300 via-teal-400 to-rose-300 opacity-75" />
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleCardClick('A')}
-                className="btn-tactile glass-panel rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 border-2 sm:border-4 border-sky-300 hover:border-sky-500 text-center relative flex flex-col items-center justify-center"
+            {/* Main Play Area: Full Width when camera closed, 2-Column Split when camera open */}
+            <div
+              className={`flex-1 min-h-0 grid gap-2 ${
+                cameraOpen ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1'
+              }`}
+            >
+              {/* Left Column: Question + Options + Buzzers + Controls */}
+              <div
+                className={`flex flex-col gap-1.5 min-h-0 ${
+                  cameraOpen ? 'lg:col-span-7' : ''
+                }`}
               >
-                <span className="absolute top-2 left-2 bg-sky-500 text-white font-display font-bold text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full">
-                  🐘 ฝั่งซ้าย (A)
-                </span>
-                <div className="mt-4 mb-1 flex items-center justify-center laptop-option-visual">
-                  <OptionVisual visual={currentQ.a.visual} />
+                {/* Question Card (Always prominently visible) */}
+                <div className="bg-white/95 rounded-2xl px-3 sm:px-5 py-2 sm:py-2.5 text-center border-2 border-amber-300 shadow-md shrink-0">
+                  <div className="flex items-center justify-between text-[10px] sm:text-xs font-bold mb-0.5 text-slate-600">
+                    <span className="text-sky-700">🐘 ฝั่งซ้าย: ทีมช้างน้อย (ไทย)</span>
+                    <span className="text-amber-700">🌊 คำถามข้อที่ {qIndex + 1}</span>
+                    <span className="text-rose-700">🌸 ฝั่งขวา: ทีมดอกจำปา (ลาว)</span>
+                  </div>
+                  <h2 className="font-display font-bold text-lg sm:text-xl xl:text-2xl text-slate-900 leading-snug">
+                    {currentQ.q}
+                  </h2>
                 </div>
-                <div className="font-display font-bold text-base sm:text-xl text-sky-800">
-                  {currentQ.a.label}
-                </div>
-                <div className="text-[11px] text-slate-500 mt-0.5">
-                  ช้างน้อย: <b>A</b> · ดอกจำปา: <b>←</b>
-                </div>
-              </button>
 
-              <button
-                type="button"
-                onClick={() => handleCardClick('B')}
-                className="btn-tactile glass-panel rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 border-2 sm:border-4 border-rose-300 hover:border-rose-500 text-center relative flex flex-col items-center justify-center"
-              >
-                <span className="absolute top-2 right-2 bg-rose-500 text-white font-display font-bold text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full">
-                  ฝั่งขวา (B) 🌸
-                </span>
-                <div className="mt-4 mb-1 flex items-center justify-center laptop-option-visual">
-                  <OptionVisual visual={currentQ.b.visual} />
-                </div>
-                <div className="font-display font-bold text-base sm:text-xl text-rose-800">
-                  {currentQ.b.label}
-                </div>
-                <div className="text-[11px] text-slate-500 mt-0.5">
-                  ช้างน้อย: <b>S</b> · ดอกจำปา: <b>→</b>
-                </div>
-              </button>
-            </div>
+                {/* Option Cards */}
+                <div className="relative grid grid-cols-2 gap-2.5 sm:gap-3.5 flex-1 min-h-[116px]">
+                  <div className="hidden sm:flex items-center justify-center pointer-events-none absolute inset-y-2 left-1/2 -translate-x-1/2 z-10">
+                    <div className="h-full w-1 rounded-full bg-gradient-to-b from-sky-300 via-teal-400 to-rose-300 opacity-75" />
+                  </div>
 
-            {/* 2-Team Touch Buzzers */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 shrink-0">
-              <div className="glass-panel rounded-2xl px-3 py-1.5 border border-sky-200 bg-sky-50/70 flex items-center justify-between gap-2">
-                <span className="font-display font-bold text-xs sm:text-sm text-sky-900">
-                  🐘 ช้างน้อยกดแข่ง:
-                </span>
-                <div className="flex gap-2">
                   <button
                     type="button"
-                    disabled={buzzersDisabled || teamLocked.A}
-                    onClick={() => submitTeamAnswer('A', 'A')}
-                    className="btn-tactile disabled:opacity-45 disabled:cursor-not-allowed px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-xs sm:text-sm whitespace-nowrap"
+                    onClick={() => handleCardClick('A')}
+                    className="btn-tactile glass-panel rounded-2xl sm:rounded-3xl p-2 sm:p-3 border-2 sm:border-4 border-sky-300 hover:border-sky-500 text-center relative flex flex-col items-center justify-center"
                   >
-                    เลือก A
+                    <span className="absolute top-1.5 left-2 bg-sky-500 text-white font-display font-bold text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full">
+                      🐘 ฝั่งซ้าย (A)
+                    </span>
+                    <div className="mt-3 mb-0.5 flex items-center justify-center laptop-option-visual">
+                      <OptionVisual visual={currentQ.a.visual} />
+                    </div>
+                    <div className="font-display font-bold text-sm sm:text-lg xl:text-xl text-sky-800 leading-tight">
+                      {currentQ.a.label}
+                    </div>
+                    <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">
+                      ช้างน้อย: <b>A</b> · ดอกจำปา: <b>←</b>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCardClick('B')}
+                    className="btn-tactile glass-panel rounded-2xl sm:rounded-3xl p-2 sm:p-3 border-2 sm:border-4 border-rose-300 hover:border-rose-500 text-center relative flex flex-col items-center justify-center"
+                  >
+                    <span className="absolute top-1.5 right-2 bg-rose-500 text-white font-display font-bold text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full">
+                      ฝั่งขวา (B) 🌸
+                    </span>
+                    <div className="mt-3 mb-0.5 flex items-center justify-center laptop-option-visual">
+                      <OptionVisual visual={currentQ.b.visual} />
+                    </div>
+                    <div className="font-display font-bold text-sm sm:text-lg xl:text-xl text-rose-800 leading-tight">
+                      {currentQ.b.label}
+                    </div>
+                    <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">
+                      ช้างน้อย: <b>S</b> · ดอกจำปา: <b>→</b>
+                    </div>
+                  </button>
+                </div>
+
+                {/* 2-Team Touch Buzzers */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 shrink-0">
+                  <div className="glass-panel rounded-2xl px-3 py-1.5 border border-sky-200 bg-sky-50/70 flex items-center justify-between gap-2">
+                    <span className="font-display font-bold text-xs sm:text-sm text-sky-900">
+                      🐘 ช้างน้อยกดแข่ง:
+                    </span>
+                    <div className="flex gap-1.5">
+                      <button
+                        type="button"
+                        disabled={buzzersDisabled || teamLocked.A}
+                        onClick={() => submitTeamAnswer('A', 'A')}
+                        className="btn-tactile disabled:opacity-45 disabled:cursor-not-allowed px-3 py-1 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-xs sm:text-sm whitespace-nowrap"
+                      >
+                        เลือก A
+                      </button>
+                      <button
+                        type="button"
+                        disabled={buzzersDisabled || teamLocked.A}
+                        onClick={() => submitTeamAnswer('A', 'B')}
+                        className="btn-tactile disabled:opacity-45 disabled:cursor-not-allowed px-3 py-1 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-display font-bold text-xs sm:text-sm whitespace-nowrap"
+                      >
+                        เลือก B
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="glass-panel rounded-2xl px-3 py-1.5 border border-rose-200 bg-rose-50/70 flex items-center justify-between gap-2">
+                    <span className="font-display font-bold text-xs sm:text-sm text-rose-900">
+                      🌸 ดอกจำปากดแข่ง:
+                    </span>
+                    <div className="flex gap-1.5">
+                      <button
+                        type="button"
+                        disabled={buzzersDisabled || teamLocked.B}
+                        onClick={() => submitTeamAnswer('B', 'A')}
+                        className="btn-tactile disabled:opacity-45 disabled:cursor-not-allowed px-3 py-1 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-xs sm:text-sm whitespace-nowrap"
+                      >
+                        เลือก A
+                      </button>
+                      <button
+                        type="button"
+                        disabled={buzzersDisabled || teamLocked.B}
+                        onClick={() => submitTeamAnswer('B', 'B')}
+                        className="btn-tactile disabled:opacity-45 disabled:cursor-not-allowed px-3 py-1 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-display font-bold text-xs sm:text-sm whitespace-nowrap"
+                      >
+                        เลือก B
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Game Controls */}
+                <div className="glass-panel rounded-2xl px-3 py-1.5 flex flex-wrap items-center justify-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    disabled={roundActive}
+                    onClick={startRound}
+                    className="btn-tactile disabled:opacity-60 px-5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-sm shadow-[0_3px_0_#0f766e] whitespace-nowrap"
+                  >
+                    {roundActive ? '⏱️ กำลังเล่น...' : '▶️ เริ่มเกม'}
                   </button>
                   <button
                     type="button"
-                    disabled={buzzersDisabled || teamLocked.A}
-                    onClick={() => submitTeamAnswer('A', 'B')}
-                    className="btn-tactile disabled:opacity-45 disabled:cursor-not-allowed px-3.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-display font-bold text-xs sm:text-sm whitespace-nowrap"
+                    onClick={togglePauseGame}
+                    className="btn-tactile px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold text-xs sm:text-sm shadow-[0_3px_0_#d97706] whitespace-nowrap"
                   >
-                    เลือก B
+                    {roundPaused ? '▶️ เริ่มเกมต่อ' : '⏸️ หยุดเกม'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAutoRunGameActive(false);
+                      setAutoStartNextRound(true);
+                      showSummary();
+                    }}
+                    className="btn-tactile px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-xs sm:text-sm shadow-[0_3px_0_#be123c] whitespace-nowrap"
+                  >
+                    ⏹️ จบเกม
+                  </button>
+                  <button
+                    type="button"
+                    onClick={backToWelcome}
+                    className="btn-tactile px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-display font-bold text-xs sm:text-sm border border-slate-300 whitespace-nowrap"
+                  >
+                    🏠 หน้าแรก
                   </button>
                 </div>
               </div>
 
-              <div className="glass-panel rounded-2xl px-3 py-1.5 border border-rose-200 bg-rose-50/70 flex items-center justify-between gap-2">
-                <span className="font-display font-bold text-xs sm:text-sm text-rose-900">
-                  🌸 ดอกจำปากดแข่ง:
-                </span>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    disabled={buzzersDisabled || teamLocked.B}
-                    onClick={() => submitTeamAnswer('B', 'A')}
-                    className="btn-tactile disabled:opacity-45 disabled:cursor-not-allowed px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-xs sm:text-sm whitespace-nowrap"
-                  >
-                    เลือก A
-                  </button>
-                  <button
-                    type="button"
-                    disabled={buzzersDisabled || teamLocked.B}
-                    onClick={() => submitTeamAnswer('B', 'B')}
-                    className="btn-tactile disabled:opacity-45 disabled:cursor-not-allowed px-3.5 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-display font-bold text-xs sm:text-sm whitespace-nowrap"
-                  >
-                    เลือก B
-                  </button>
+              {/* Right Column: Large Live Camera Wave Detector */}
+              {cameraOpen && (
+                <div className="lg:col-span-5 min-h-0 flex flex-col">
+                  <CameraWavePanel
+                    isOpen={cameraOpen}
+                    roundActive={roundActive && !roundPaused && !roundScored}
+                    resetSignal={cameraResetSignal}
+                    noPenalty={noPenalty}
+                    onNoPenaltyChange={setNoPenalty}
+                    onWaveChoice={handleCameraWaveChoice}
+                  />
                 </div>
-              </div>
-            </div>
-
-            {/* Camera & Wave Meter Panel */}
-            <CameraWavePanel
-              isOpen={cameraOpen}
-              roundActive={roundActive && !roundPaused && !roundScored}
-              resetSignal={cameraResetSignal}
-              noPenalty={noPenalty}
-              onNoPenaltyChange={setNoPenalty}
-              onWaveChoice={handleCameraWaveChoice}
-            />
-
-            {/* Bottom Game Controls */}
-            <div className="glass-panel rounded-2xl sm:rounded-3xl px-3 py-1.5 flex flex-wrap items-center justify-center gap-2 shrink-0">
-              <button
-                type="button"
-                disabled={roundActive}
-                onClick={startRound}
-                className="btn-tactile disabled:opacity-60 px-5 py-1.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-sm sm:text-base shadow-[0_3px_0_#0f766e] whitespace-nowrap"
-              >
-                {roundActive ? '⏱️ กำลังเล่น...' : '▶️ เริ่มเกม'}
-              </button>
-              <button
-                type="button"
-                onClick={togglePauseGame}
-                className="btn-tactile px-4 py-1.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold text-xs sm:text-sm shadow-[0_3px_0_#d97706] whitespace-nowrap"
-              >
-                {roundPaused ? '▶️ เริ่มเกมต่อ' : '⏸️ หยุดเกม'}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAutoRunGameActive(false);
-                  setAutoStartNextRound(true);
-                  showSummary();
-                }}
-                className="btn-tactile px-4 py-1.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-xs sm:text-sm shadow-[0_3px_0_#be123c] whitespace-nowrap"
-              >
-                ⏹️ จบเกม
-              </button>
-              <button
-                type="button"
-                onClick={backToWelcome}
-                className="btn-tactile px-4 py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-display font-bold text-xs sm:text-sm border border-slate-300 whitespace-nowrap"
-              >
-                🏠 หน้าแรก
-              </button>
+              )}
             </div>
           </section>
         )}
 
         {/* Summary Screen */}
         {screen === 'summary' && (
-          <section className="glass-panel rounded-[2rem] p-4 sm:p-6 text-center space-y-3.5 my-auto">
-            <div className="text-4xl sm:text-5xl">🏆</div>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-800">
-              {winnerBanner}
-            </h2>
-            {lastSavedIds.length > 0 && (
-              <p className="text-xs sm:text-sm font-semibold text-emerald-700">
-                บันทึกสถิติลงกระดานคะแนนสูงสุดแล้ว
-              </p>
-            )}
+          <div className="flex-1 min-h-0 flex items-center justify-center">
+            <section className="glass-panel rounded-[2rem] w-full p-4 sm:p-6 text-center space-y-3">
+              <div className="text-3xl sm:text-4xl">🏆</div>
+              <h2 className="font-display font-bold text-xl sm:text-3xl text-slate-800">
+                {winnerBanner}
+              </h2>
+              {lastSavedIds.length > 0 && (
+                <p className="text-xs font-semibold text-emerald-700">
+                  บันทึกสถิติลงกระดานคะแนนสูงสุดแล้ว
+                </p>
+              )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
               <div className="bg-sky-50 border-4 border-sky-200 rounded-3xl p-4">
                 <div className="text-3xl">🐘</div>
@@ -1382,11 +1406,16 @@ export default function App() {
                 🏠 เปลี่ยนระดับชั้น
               </button>
             </div>
-          </section>
+            </section>
+          </div>
         )}
 
-        {/* Animated Mekong River & 3D Chibi Elephants Strip */}
-        <MekongRiverFooter />
+        </div>
+
+        {/* Animated Mekong River & 3D Chibi Elephants Strip (Pinned to Bottom of Every Page) */}
+        <div className="shrink-0 sticky bottom-0 z-20 w-full px-2.5 sm:px-3.5 pb-1.5 pt-0.5 mt-auto">
+          <MekongRiverFooter />
+        </div>
       </main>
     </div>
   );

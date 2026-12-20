@@ -136,11 +136,11 @@ export function MekongRiverFooter() {
         </div>
 
         {/* Flowing Mekong River Strip */}
-        <div className="relative laptop-river-height w-full bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 overflow-hidden flex flex-col justify-between py-0.5">
+        <div className="relative laptop-river-height w-full bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 overflow-hidden flex flex-col justify-between">
           <svg
             viewBox="0 0 1200 36"
             preserveAspectRatio="none"
-            className="animate-river-current h-3.5 sm:h-4 text-white/50 shrink-0"
+            className="animate-river-current h-3 text-white/55 shrink-0"
             aria-hidden="true"
           >
             <path
@@ -152,7 +152,7 @@ export function MekongRiverFooter() {
               fill="currentColor"
             />
           </svg>
-          <div className="animate-river-ripple text-xs sm:text-sm text-white/95 select-none whitespace-nowrap">
+          <div className="animate-river-ripple flex-1 flex items-center text-sm leading-none text-white/95 select-none whitespace-nowrap pb-1">
             <div className="w-1/2 flex justify-around shrink-0 items-center">
               <span>🌊</span>
               <span>〰️</span>

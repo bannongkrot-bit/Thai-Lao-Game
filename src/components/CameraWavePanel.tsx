@@ -311,94 +311,96 @@ export function CameraWavePanel({
       ];
 
   return (
-    <div className="glass-panel rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 space-y-2 shrink-0">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-        <span className="text-emerald-700">{statusText}</span>
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <label className="text-slate-600" htmlFor="sensitivitySelect">
-            ความไว:
+    <div className="glass-panel rounded-2xl p-2 sm:p-2.5 flex flex-col gap-1.5 h-full min-h-[280px]">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold shrink-0">
+        <span className="text-emerald-700 truncate">{statusText}</span>
+        <div className="flex flex-wrap items-center gap-1">
+          <label className="text-slate-600 sr-only" htmlFor="sensitivitySelect">
+            ความไว
           </label>
           <select
             id="sensitivitySelect"
             value={sensitivity}
             onChange={(e) => setSensitivity(e.target.value as Sensitivity)}
-            className="bg-slate-100 border border-slate-300 rounded-xl px-2 py-1 text-slate-700"
+            className="bg-slate-100 border border-slate-300 rounded-lg px-1.5 py-0.5 text-[11px] text-slate-700"
           >
-            <option value="low">ต่ำ (กันแสงแกว่ง)</option>
-            <option value="medium">กลาง</option>
-            <option value="high">สูง</option>
+            <option value="low">ความไว: ต่ำ</option>
+            <option value="medium">ความไว: กลาง</option>
+            <option value="high">ความไว: สูง</option>
           </select>
           <button
             type="button"
             onClick={handleSwapTeams}
-            className="btn-tactile px-2.5 py-1 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 border border-indigo-200 whitespace-nowrap"
+            className="btn-tactile px-2 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 border border-indigo-200 whitespace-nowrap"
           >
-            🔀 สลับฝั่งซ้าย/ขวาทีม
+            🔀 สลับฝั่ง
           </button>
           <button
             type="button"
             onClick={() => resetWaveState(false)}
-            className="btn-tactile px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 whitespace-nowrap"
+            className="btn-tactile px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 whitespace-nowrap"
           >
-            🧹 ล้างค่ากล้อง
+            🧹 ล้างค่า
           </button>
-          <label className="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl text-emerald-800 cursor-pointer whitespace-nowrap">
+          <label className="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg text-emerald-800 cursor-pointer whitespace-nowrap">
             <input
               type="checkbox"
               checked={noPenalty}
               onChange={(e) => onNoPenaltyChange(e.target.checked)}
               className="rounded"
             />
-            <span>ไม่หักแต้มเมื่อกล้องจับพลาด</span>
+            <span>ไม่หักแต้ม</span>
           </label>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 text-xs font-bold">
-        <div className="bg-sky-50 border border-sky-200 rounded-2xl p-2 space-y-1">
+      {/* Live Wave Meters */}
+      <div className="grid grid-cols-2 gap-1.5 text-[11px] font-bold shrink-0">
+        <div className="bg-sky-50 border border-sky-200 rounded-xl px-2 py-1 space-y-0.5">
           <div className="flex justify-between text-sky-900">
-            <span>🐘 ทีมช้างน้อย (ซ้าย A / ขวา B)</span>
+            <span className="truncate">🐘 ช้างน้อย</span>
             <span className="tabular-nums">{wave.pctA}%</span>
           </div>
-          <div className="h-2 bg-sky-100 rounded-full overflow-hidden">
+          <div className="h-1.5 bg-sky-100 rounded-full overflow-hidden">
             <div
               className="h-full bg-sky-500 transition-all duration-100"
               style={{ width: `${wave.pctA}%` }}
             />
           </div>
-          <div className="flex justify-between text-[11px] text-sky-700">
-            <span>
-              {wave.sideA ? `เลือก: ฝั่ง${wave.sideA === 'L' ? 'ซ้าย (A)' : 'ขวา (B)'}` : 'เลือก: รอโบก'}
+          <div className="flex justify-between text-[10px] text-sky-700">
+            <span className="truncate">
+              {wave.sideA ? `ฝั่ง${wave.sideA === 'L' ? 'ซ้าย (A)' : 'ขวา (B)'}` : 'รอโบก'}
             </span>
             <span className="tabular-nums">
-              L:{wave.countAL} | R:{wave.countAR}
+              L:{wave.countAL} R:{wave.countAR}
             </span>
           </div>
         </div>
 
-        <div className="bg-rose-50 border border-rose-200 rounded-2xl p-2 space-y-1">
+        <div className="bg-rose-50 border border-rose-200 rounded-xl px-2 py-1 space-y-0.5">
           <div className="flex justify-between text-rose-900">
-            <span>🌸 ทีมดอกจำปา (ซ้าย A / ขวา B)</span>
+            <span className="truncate">🌸 ดอกจำปา</span>
             <span className="tabular-nums">{wave.pctB}%</span>
           </div>
-          <div className="h-2 bg-rose-100 rounded-full overflow-hidden">
+          <div className="h-1.5 bg-rose-100 rounded-full overflow-hidden">
             <div
               className="h-full bg-rose-500 transition-all duration-100"
               style={{ width: `${wave.pctB}%` }}
             />
           </div>
-          <div className="flex justify-between text-[11px] text-rose-700">
-            <span>
-              {wave.sideB ? `เลือก: ฝั่ง${wave.sideB === 'L' ? 'ซ้าย (A)' : 'ขวา (B)'}` : 'เลือก: รอโบก'}
+          <div className="flex justify-between text-[10px] text-rose-700">
+            <span className="truncate">
+              {wave.sideB ? `ฝั่ง${wave.sideB === 'L' ? 'ซ้าย (A)' : 'ขวา (B)'}` : 'รอโบก'}
             </span>
             <span className="tabular-nums">
-              L:{wave.countBL} | R:{wave.countBR}
+              L:{wave.countBL} R:{wave.countBR}
             </span>
           </div>
         </div>
       </div>
 
-      <div className="relative w-full aspect-[16/9] laptop-cam-height bg-slate-900 rounded-2xl overflow-hidden border-2 border-white mx-auto">
+      {/* Large Mirrored Camera Video Feed */}
+      <div className="relative flex-1 min-h-[190px] w-full bg-slate-900 rounded-2xl overflow-hidden border-2 border-white shadow-inner">
         <video
           ref={videoRef}
           autoPlay
@@ -410,14 +412,14 @@ export function CameraWavePanel({
           {columns.map((col) => (
             <div
               key={col.key}
-              className={`${col.border} p-1.5 sm:p-2 flex flex-col justify-between transition-colors ${
+              className={`${col.border} p-1.5 flex flex-col justify-between transition-colors ${
                 col.active ? col.activeClass : ''
               }`}
             >
-              <span className={`self-start ${col.badge} text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap`}>
+              <span className={`self-start ${col.badge} text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap`}>
                 {col.label}
               </span>
-              <span className="self-start bg-slate-900/65 text-white/95 text-[10px] font-semibold px-2 py-0.5 rounded-full">
+              <span className="self-start bg-slate-900/65 text-white/95 text-[10px] font-semibold px-1.5 py-0.5 rounded-full">
                 {col.slot}
               </span>
             </div>
@@ -425,34 +427,35 @@ export function CameraWavePanel({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
+      {/* Compact 2x2 Quick Wave Buttons */}
+      <div className="grid grid-cols-2 gap-1.5 shrink-0">
         <button
           type="button"
           onClick={() => onWaveChoice('A', 'A')}
-          className="btn-tactile py-1.5 px-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-display font-bold text-xs border border-sky-300 whitespace-nowrap"
+          className="btn-tactile py-1.5 px-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-display font-bold text-xs border border-sky-300 whitespace-nowrap"
         >
-          🐘 ช้างน้อยโบกซ้าย (A)
+          🐘 ช้างน้อยซ้าย (A)
         </button>
         <button
           type="button"
           onClick={() => onWaveChoice('B', 'A')}
-          className="btn-tactile py-1.5 px-2.5 rounded-xl bg-sky-200 hover:bg-sky-300 text-sky-950 font-display font-bold text-xs border border-sky-400 whitespace-nowrap"
+          className="btn-tactile py-1.5 px-2 rounded-xl bg-sky-200 hover:bg-sky-300 text-sky-950 font-display font-bold text-xs border border-sky-400 whitespace-nowrap"
         >
-          🐘 ช้างน้อยโบกขวา (B)
+          🐘 ช้างน้อยขวา (B)
         </button>
         <button
           type="button"
           onClick={() => onWaveChoice('A', 'B')}
-          className="btn-tactile py-1.5 px-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-display font-bold text-xs border border-rose-300 whitespace-nowrap"
+          className="btn-tactile py-1.5 px-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-display font-bold text-xs border border-rose-300 whitespace-nowrap"
         >
-          🌸 ดอกจำปาโบกซ้าย (A)
+          🌸 ดอกจำปาซ้าย (A)
         </button>
         <button
           type="button"
           onClick={() => onWaveChoice('B', 'B')}
-          className="btn-tactile py-1.5 px-2.5 rounded-xl bg-rose-200 hover:bg-rose-300 text-rose-950 font-display font-bold text-xs border border-rose-400 whitespace-nowrap"
+          className="btn-tactile py-1.5 px-2 rounded-xl bg-rose-200 hover:bg-rose-300 text-rose-950 font-display font-bold text-xs border border-rose-400 whitespace-nowrap"
         >
-          🌸 ดอกจำปาโบกขวา (B)
+          🌸 ดอกจำปาขวา (B)
         </button>
       </div>
     </div>
